@@ -1,0 +1,137 @@
+/*
+ * 公共横栏（冻结）：调 /user/query，注入 #site-header，负责页面登录守卫。
+ * 契约见 docs/contract/04_pages_ui.md。
+ * 页面脚本在购物车数量变化后调用 window.refreshHeader()。
+ */
+(function () {
+  const isAdminPage = location.pathname.indexOf('/admin/') === 0;
+  let currentUser = null;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function link(href, text) {
+    const a = el('a', '', text);
+    a.href = href;
+    return a;
+  }
+
+  function logoutLink(url) {
+    const a = link('javascript:void(0)', '退出');
+    a.addEventListener('click', async function (event) {
+      event.preventDefault();
+      try {
+        await apiPost(url);
+      } catch (e) {
+        /* 会话已失效也继续回首页 */
+      }
+      location.href = '/index.html';
+    });
+    return a;
+  }
+
+  function render() {
+    const mount = document.getElementById('site-header');
+    if (!mount) {
+      return;
+    }
+    mount.innerHTML = '';
+
+    const header = el('header', 'site-header');
+    const brand = link(isAdminPage ? '/admin/order.html' : '/index.html', isAdminPage ? '优选商城后台' : '优选商城');
+    brand.className = 'brand';
+    header.appendChild(brand);
+
+    const nav = el('nav', 'nav');
+    if (isAdminPage) {
+      if (!currentUser || !currentUser.isAdmin) {
+        return;
+      }
+      nav.appendChild(el('span', 'nav-user', currentUser.name));
+      if (location.pathname === '/admin/order.html') {
+        nav.appendChild(link('/admin/good.html', '上架商品列表'));
+      } else {
+        nav.appendChild(link('/admin/order.html', '订单列表'));
+      }
+      nav.appendChild(logoutLink('/admin/user/logout'));
+    } else if (currentUser && currentUser.login) {
+      nav.appendChild(el('span', 'nav-user', currentUser.name));
+
+      const cartLink = el('a', 'cart-link');
+      cartLink.href = '/cart.html';
+      cartLink.title = '购物车';
+      cartLink.appendChild(el('span', 'cart-icon', '🛒'));
+      cartLink.appendChild(el('span', 'cart-badge', String(currentUser.cartCount || 0)));
+      nav.appendChild(cartLink);
+
+      nav.appendChild(link('/order.html', '我的订单'));
+      nav.appendChild(logoutLink('/user/logout'));
+    } else {
+      nav.appendChild(link('/login.html', '登录'));
+      nav.appendChild(link('/register.html', '注册'));
+    }
+
+    header.appendChild(nav);
+    mount.appendChild(header);
+  }
+
+  function guard() {
+    const path = location.pathname;
+    if (isAdminPage) {
+      if (!currentUser || !currentUser.login) {
+        location.replace('/login.html');
+        return false;
+      }
+      if (!currentUser.isAdmin) {
+        location.replace('/index.html');
+        return false;
+      }
+    } else if (path === '/cart.html' || path === '/order.html') {
+      if (!currentUser || !currentUser.login) {
+        location.replace('/login.html');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  async function load() {
+    let result;
+    try {
+      result = await apiGet('/user/query');
+    } catch (e) {
+      return;
+    }
+    if (result.code !== 0) {
+      return;
+    }
+    currentUser = result.data;
+    if (guard()) {
+      render();
+    }
+  }
+
+  window.refreshHeader = async function () {
+    try {
+      const result = await apiGet('/user/query');
+      if (result.code === 0) {
+        currentUser = result.data;
+        if (guard()) {
+          render();
+        }
+      }
+    } catch (e) {
+      /* 忽略：接口不可用时保留当前画面 */
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', load);
+})();
