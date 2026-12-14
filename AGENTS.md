@@ -1,44 +1,48 @@
-# AGENTS.md —— 给 AI 的第一入口
+# AGENTS.md —— AI 的唯一入口
 
-你在一个 4 人并行开发的课程设计仓库里工作。动手前按顺序读完本文件 → `docs/02_环境与自检.md` → `docs/03_分工与流程.md` → `docs/01_契约.md`（相关章节；该文件 12.16 前加入，当前尚未存在）。
+这是一个 4 人、4 个 Agent 并行开发的课程设计仓库。分工与协调全部写在本仓库里，**不依赖人类转达**。
 
-## 项目一句话
+## 第一步：认领身份
 
-“优选商城”课程设计：Spring Boot 3.5.16 + MyBatis + MariaDB/MySQL，前后端分离，纯 HTML/CSS/JS + Fetch，只做任务书指定的 9 个功能。
-
-## 先确认识别
+调用方会给你一个名字（GitHub 用户名、模块名或分支名，例如 `singen78` / `用户` / `user` / `feat/user`）。
 
 ```bash
-git branch --show-current
+grep -i '<名字>' docs/roster.md
 ```
 
-当前分支只可能是 `feat/user`、`feat/good`、`feat/cart`、`feat/order` 之一。到 `docs/03_分工与流程.md` 找到这一行，**只允许改这一行列出的文件**。
+- 命中一行 → 该行的分支和角色文件就是你的身份。
+- 没命中或多行命中 → 不要猜。写 `docs/blocks/<你的名字>.md`（内容：调用方原话 + 你能确认的信息），结束本次会话。
 
-## 硬约束（违反即返工）
+然后**只读以下内容**，不要读其他角色文件、不要通读全部契约、不要翻 git 历史：
 
-- 4 张表 `users` / `goods` / `orders` / `orders_goods` 的字段、类型、主键、外键不可改；不加表、不加字段。
-- URL、controller 类名与方法名按 `docs/01_契约.md`，不可改；只做任务书 9 个功能。
-- 统一响应结构 `Result`、Session key、公共横栏 `header.js` 归 PM，不可改。
-- 分层：controller 只处理请求与响应；service 写业务与事务；mapper 只写 SQL。业务逻辑不许写进 controller，SQL 不许写进 service。
-- 不引入 Lombok、Spring Security、模板引擎、前端框架、Redis，不使用 JPA/Hibernate。
+1. 你的角色文件：`docs/roles/<模块>.md`
+2. 该角色文件“必读”一节列出的契约文件
+3. 第一次在这台机器上工作：`docs/environment.md`
+4. 需要流程时：`docs/protocol.md`
 
-## 你只能改的文件
+## 第二步：按角色文件工作
 
-自己分支对应的模块文件（见 `docs/03_分工与流程.md`）。其他文件一律不动，包括：`pom.xml`、`application.yml`、`db/*`、`entity/*`、`vo/*`、`common/*`、Service/Mapper 接口、`static/css/common.css`、`static/js/header.js`、`docs/*`（自己的 `docs/logs/<模块>.md` 除外）。
+角色文件给出：你的分支、你能改的文件、要实现的功能、验收命令、依赖谁。`docs/contract/` 是唯一真源；代码和契约冲突时以契约为准。
 
-需要改上述共享文件 → **停手**，向 PM 发一条 `CR:` 变更请求，不要自行修改。
+## 铁律
 
-## Git（GitHub）
+- **只改**角色文件“所有权”里列出的文件。`docs/changes/` 和 `docs/blocks/` 下只能新建自己的文件。
+- 不改 4 张表结构；不改 URL、Controller 类名与方法名；不做任务书之外的功能。
+- 不引入 `docs/environment.md`「版本红线」之外的依赖。
+- 分层：controller 只收请求/发响应，service 写业务与事务，mapper 只写 SQL。
 
-- 禁止直接提交 `main`；禁止 `git push --force`；禁止把别的 `feat/*` 分支 merge 进自己的分支。
-- 禁止 `git add -A`、`git add .`。只 `git add <自己改的文件>`，提交前跑 `git status` 核对。
-- 提交信息：`feat(<模块>): <一句话>`，一次提交一个能跑的增量。
-- 每天开工先 `git fetch origin && git merge origin/main`。
+## 契约有问题时
 
-## 自测
+不要改共享文件、不要等人。按 `docs/changes/README.md` 建 CR 文件，提交到自己的分支并开 PR；同时继续做不受影响的部分。跨模块依赖按 `docs/protocol.md`。
 
-改完必须能证明：服务能启动；自己负责的接口用 curl 实测通过；页面在浏览器里点得通。截图/curl 输出写进 `docs/logs/<模块>.md`。
+## Git
 
-## 记日志
+- 自己的分支：`feat/<模块>`，已由 main 维护者创建。
+- 禁止直接 push `main`、禁止 `--force`、禁止 merge 别人的 `feat/*`。
+- 禁止 `git add -A` / `git add .`；只 `git add <自己改的文件>`。
+- 提交信息：`feat(<模块>): <一句话>`。
+- 开工先 `git fetch origin && git merge origin/main`；完成后开 PR，等 main 维护者合并。
 
-每天在 `docs/logs/<模块>.md` 追加三行：做了什么 / 测了什么（附实际结果）/ 卡在哪。这是报告和答辩的素材，也是下一个 AI 会话的上下文。
+## 完成
+
+角色文件的验收项全过；更新 `docs/status/<模块>.md`；提交、推送、开 PR。验收脚本见 `docs/environment.md` 与 `scripts/check.sh`。

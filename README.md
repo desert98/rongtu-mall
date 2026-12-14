@@ -1,31 +1,42 @@
 # 优选商城 · Java 开发实践课程设计
 
-华北水利水电大学 · 信息工程学院 · 2026–2027 学年 第 1 学期 · 4 人小组
+华北水利水电大学 · 信息工程学院 · 2026–2027 学年 第 1 学期
 
 技术栈：Spring Boot 3.5.16 + MyBatis 3.0.5 + MariaDB/MySQL + 原生 HTML/CSS/JS（Fetch）。
 
-## 当前状态
+## 给人类的一句话
 
-`v0.1-docs`：仓库初始化 + 流程规则。业务代码尚未开始；契约与骨架在 12.16 前冻结为 `v0.2-skeleton`。
+把仓库和**一个名字**（GitHub 用户名或模块名）交给 Agent，说「按 AGENTS.md 开工」即可。认领、分工、契约、验收、合并全在仓库里，不需要人转达。
 
-## 先读
+## 给 Agent 的一句话
 
-1. `AGENTS.md` —— 所有 AI 会话的第一入口
-2. `docs/02_环境与自检.md` —— 到任何一台机器上的第一件事
-3. `docs/03_分工与流程.md` —— 谁做哪块、分支怎么走
+读 `AGENTS.md`。第一步用你的名字去 `docs/roster.md` 认领身份，然后只读 `docs/roles/<模块>.md` 和它引用的契约。
 
-## 快速开始
+## 谁在哪个分支
 
-```bash
-git clone git@github.com:desert98/youxuan-mall.git
-cd youxuan-mall
-git switch feat/<你的模块>
-```
+| 名字 | 分支 | 模块 |
+|---|---|---|
+| desert98（兼总设计 / main 维护者） | `feat/order` | 订单 + 后台订单 |
+| singen78 | `feat/user` | 用户 |
+| chen-codes629 | `feat/cart` | 购物车 + 首页 |
+| zhengyv | `feat/good` | 商品 + 后台商品 |
 
-环境自检、建库建表、启动方式见 `docs/02_环境与自检.md`（启动命令随骨架提交补上）。
+## 文件地图
 
-## 重要红线
+| 位置 | 作用 |
+|---|---|
+| `AGENTS.md` | AI 唯一入口：认领身份 → 读契约 → 开工 → 验收 |
+| `docs/roster.md` | 名字 → 分支 → 角色文件 |
+| `docs/goal.md` | 目标、硬约束、功能归属、全局验收 |
+| `docs/protocol.md` | 分支、PR、合并、契约变更、跨模块依赖 |
+| `docs/environment.md` | 环境自检与补齐、建库、启动、验收命令 |
+| `docs/contract/` | 冻结的契约（数据库 / 接口 / 会话 / 页面） |
+| `docs/roles/` | 四个模块的责任、所有权、验收 |
+| `docs/status/` | 各模块当前状态（由 owner 维护） |
+| `docs/changes/` | 契约变更请求（CR） |
+| `db/` | `schema.sql`、`seed.sql` |
+| `scripts/` | 验收脚本 |
 
-- 只做任务书里写明的 9 个功能，不做增减；4 张表结构、URL、controller 方法签名不可改。
-- `main` 上永远只留能跑通的版本，只有 PM 合并。
-- 各自只改 `docs/03_分工与流程.md` 里属于自己模块的文件。
+## 状态
+
+骨架已冻结在 `v0.2-skeleton`，四条分支从它拉出。各模块是否完成看 `docs/status/*.md`。
