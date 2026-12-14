@@ -3,13 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>上架商品 - 绒途商城后台</title>
+  <title>上架新商品 - 绒途商城</title>
   <link rel="stylesheet" href="/css/common.css">
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container narrow" id="page">
-  <!-- TODO(zhengyv): 上架商品表单（名称、单价、图片URL、上架/重置按钮），契约见 docs/contract/04_pages_ui.md -->
+  <div class="page-head">
+    <h1 class="page-title">上架新商品</h1>
+  </div>
+  <form class="form" id="good-add-form">
+    <div class="form-row">
+      <label for="name">商品名称</label>
+      <input id="name" name="name" type="text" autocomplete="off" placeholder="例如：无谷全价猫粮 2.5kg">
+    </div>
+    <div class="form-row">
+      <label for="price">单价</label>
+      <input id="price" name="price" type="number" min="0.01" step="0.01" placeholder="例如：129.00">
+    </div>
+    <div class="form-row">
+      <label for="pictureUrl">图片URL</label>
+      <input id="pictureUrl" name="pictureUrl" type="text" autocomplete="off" placeholder="例如：/images/g01.jpg">
+    </div>
+    <p class="msg-error" id="msg" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">上架</button>
+      <button class="btn" type="reset">重置</button>
+    </div>
+  </form>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>
