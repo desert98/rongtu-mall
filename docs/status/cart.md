@@ -1,7 +1,7 @@
 # 状态 · 购物车 + 首页（feat/cart）
 
 - owner：chen-codes629
-- 状态：TODO
+- 状态：TODO（取值 TODO / PARTIAL / BLOCKED / DONE；DONE 需独立+集成验收全过）
 - 最近验证：—
 
 ## 已完成

@@ -83,6 +83,8 @@ mariadb -h127.0.0.1 -umall -pmall123456 mall < db/seed.sql
 bash scripts/check.sh
 ```
 
+`scripts/check.sh` 是最终验收门：四个模块都在 main 后要求全绿。中间阶段按 `docs/protocol.md` 第 3.3 节跑各角色的独立验收，不为 `check.sh` 没绿而停。
+
 可用环境变量覆盖数据库连接：`DB_URL`、`DB_USER`、`DB_PASSWORD`（默认见 `application.yml`）。
 
 ## 版本红线

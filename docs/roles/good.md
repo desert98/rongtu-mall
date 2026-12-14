@@ -43,25 +43,32 @@ docs/status/good.md
 - 页面横栏与管理员守卫由 `header.js` 负责；登录/权限接口由 user 模块实现。
 - 其他模块通过 `GoodService.get/listByIds` 读商品，你改实现时保持这些语义（特别是 `listByIds` 返回顺序不限但必须带 id）。
 
-## 验收
+## 独立验收（不依赖其他模块）
 
 ```bash
 ./mvnw -q -DskipTests package
+
 # 启动后
 curl -s http://127.0.0.1:8080/good/list
 # 期望 code=0，含 12 个商品，releaseTime 降序
 
-curl -s -c /tmp/a.jar -X POST -d 'name=admin&password=123456' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/a.jar http://127.0.0.1:8080/admin/good/list
-curl -s -b /tmp/a.jar -X POST -d 'name=测试商品&price=9.9&pictureUrl=/images/g01.jpg' http://127.0.0.1:8080/admin/good/add
-# 期望 code=0, data.id
+# 未登录访问后台接口被拦截器挡住（不依赖 user 实现）
+curl -s http://127.0.0.1:8080/admin/good/list
+# 期望 code=401
 
-curl -s http://127.0.0.1:8080/admin/good/list -b /tmp/nonadmin.jar
-# 非管理员期望 code=403（登录普通用户后测）
+# 图片静态资源可访问
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/images/g01.jpg
+# 期望 200
 ```
 
-浏览器（管理员登录后）：`/admin/good.html` 显示表格且按上架时间降序；点“上架新商品”进 `good_add.html`；填表上架成功回列表；新商品出现在 `/index.html`。前台首页宫格由 cart 模块实现。
+## 集成验收（依赖 user 登录；后台页面横栏还依赖 user.query→cart）
+
+- 用 `admin/123456` 登录后：`/admin/good/list` 正常；`/admin/good/add` 成功返回 `id`；新商品出现在 `/admin/good/list` 与 `/good/list`。
+- 普通用户登录后调 `/admin/good/list` → 403。
+- 浏览器（管理员）：`/admin/good.html` 表格按上架时间降序；点“上架新商品”进 `/admin/good_add.html`；填表上架成功回列表。
+- 后台页面横栏显示“优选商城后台”、登录名、列表链接、退出（依赖 user.query，第 4 步后补验）。
+- 新商品出现在 `/index.html` 宫格（依赖 cart 的前端实现）。
 
 ## 完成
 
-以上验收全过；`docs/status/good.md` 标 `DONE`；push 后开 PR（见 `docs/protocol.md`）。
+独立验收通过即可先开 PR；集成验收里依赖 user/cart 的部分等对应模块合入并完成 user.query 后补跑。两栏全过后把 `docs/status/good.md` 改为 `DONE`，依赖未闭合时用 `PARTIAL`。

@@ -44,24 +44,37 @@ docs/status/order.md
 - `CartService.summary/clear`（cart 模块）、`UserMapper.findById`（user 模块的 Mapper 实现，接口已冻结）。不要改它们的 XML/实现。
 - 管理员身份由 `/user/login` 与 Session 提供；你的 controller 不重复做权限判断。
 
-## 验收
+## 独立验收（不依赖其他模块）
 
 ```bash
 ./mvnw -q -DskipTests package
-# 启动后（需要 users/goods/cart 已在 main 可用）
-curl -s -c /tmp/u.jar -X POST -d 'name=admin&password=123456' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/admin/order/list
-# 期望 code=0，数组，未发货在前
+curl -s -X POST http://127.0.0.1:8080/order/add
+# 未登录期望 401
+curl -s http://127.0.0.1:8080/order/list
+# 未登录期望 401
+curl -s -X POST -d 'orderId=1' http://127.0.0.1:8080/admin/order/deliver
+# 未登录期望 401
 ```
 
-完整流程用 `bash scripts/check.sh`（需要四个模块都合并）。至少验证：
+order 的全部业务验收都要 user 登录、cart 购物车、good 商品数据，没有能单独完成的部分。
+
+## 集成验收（依赖 user、good、cart 全部合入；按 protocol 第 5 步）
+
+```bash
+# 四个模块都在 main 后
+curl -s -c /tmp/u.jar -X POST -d 'name=alice&password=pw' http://127.0.0.1:8080/user/login
+curl -s -c /tmp/a.jar -X POST -d 'name=admin&password=123456' http://127.0.0.1:8080/user/login
+curl -s -b /tmp/a.jar http://127.0.0.1:8080/admin/order/list
+# 期望 code=0，数组，未发货在前
+```
 
 - 购物车非空 → `/order/add` 成功返回 `orderId`；`/cart/list` 变空。
 - `/order/list` 只返回自己的订单，含 items；下单用户地址与总额正确。
 - 管理员 `/admin/order/list` 含所有订单、带 `userName`；`/admin/order/deliver` 后状态变 true；重复调用仍成功。
 - 普通用户调 `/admin/order/list` 返回 403；未登录调 `/order/list` 返回 401。
-- 页面：`/order.html`、`/admin/order.html` 布局与按钮行为符合契约。
+- 页面：`/order.html`、`/admin/order.html` 布局、按钮、状态文字、排序正确；横栏依赖 user.query。
+- 最终门：四个模块都在 main 后跑 `bash scripts/check.sh` 全绿。
 
 ## 完成
 
-以上验收全过；`docs/status/order.md` 标 `DONE`；push 后开 PR（见 `docs/protocol.md`）。
+业务验收依赖 user/good/cart 全部合入（第 5 步），在此之前 `docs/status/order.md` 只能是 `TODO` / `PARTIAL`，不能标 `DONE`。集成验收通过且 `scripts/check.sh` 全绿后，再把状态改为 `DONE` 并附验证记录。

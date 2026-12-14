@@ -1,7 +1,7 @@
 # 状态 · 商品（feat/good）
 
 - owner：zhengyv
-- 状态：TODO
+- 状态：TODO（取值 TODO / PARTIAL / BLOCKED / DONE；DONE 需独立+集成验收全过）
 - 最近验证：—
 
 ## 已完成

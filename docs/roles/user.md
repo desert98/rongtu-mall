@@ -40,10 +40,9 @@ docs/status/user.md
 - 管理员账号来自 `db/seed.sql`，你不需要造数据。
 - 购物车清空/登录态规则见契约 03，不要自行改 Session 键。
 
-## 验收
+## 独立验收（不依赖其他模块）
 
 ```bash
-# 构建
 ./mvnw -q -DskipTests package
 
 # 启动后（服务在 8080，admin 来自 seed）
@@ -54,20 +53,29 @@ curl -s -X POST -d 'name=newuser&password=pw&address=郑州' http://127.0.0.1:80
 curl -s -X POST -d 'name=newuser&password=pw&address=郑州' http://127.0.0.1:8080/user/register
 # 第二次期望 code=1, msg=用户名已被注册
 
-curl -s -c /tmp/u.jar -X POST -d 'name=newuser&password=pw' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/query
-# 期望 login=true, name=newuser, isAdmin=false
+curl -s -X POST -d 'name=newuser&password=wrong' http://127.0.0.1:8080/user/login
+# 期望 code=1
 
+curl -s -c /tmp/u.jar -X POST -d 'name=newuser&password=pw' http://127.0.0.1:8080/user/login
 curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/getAddress
 # 期望 data=郑州
 
 curl -s -b /tmp/u.jar -X POST http://127.0.0.1:8080/user/logout
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/query
-# 期望 login=false
+curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/getAddress
+# 期望 401（退出后登录态失效）
 ```
 
-浏览器：`/register.html` 注册 → 跳登录页；重复用户名提示；`/login.html` 错误密码提示，正常用户跳 `/index.html`，admin 跳 `/admin/order.html`；刷新后横栏显示登录名。
+浏览器：`/register.html` 注册 → 跳 `/login.html`；重复用户名提示；`/login.html` 错误密码提示；普通用户登录跳 `/index.html`；admin 登录跳 `/admin/order.html`；`/login.html`、`/register.html` 布局与重置按钮正常。
+
+`/user/query` 整个接口放到集成验收：它在已登录分支要购物车数据。
+
+## 集成验收（依赖 cart，待 cart 合入 main 后补跑）
+
+- `GET /user/query` 未登录返回 `login=false`；登录后返回 `name`、`isAdmin`、`cart`、`cartCount`，且 `cart` 与 `cart` 模块加购后的数据一致。
+- 退出登录后购物车清空（用 `/cart/list` 验证）。
+- 所有登录态页面横栏（index/cart/order/admin）显示登录名、购物车角标、「我的订单」「退出」。
+- 依赖未合入时不得标 `DONE`，在 `docs/status/user.md` 写“等待 cart”。
 
 ## 完成
 
-以上验收全过；`docs/status/user.md` 标 `DONE`；push 后开 PR（见 `docs/protocol.md`）。
+独立验收通过即可先开 PR 合并登录/注册/退出/取地址部分；依赖未闭合时 `docs/status/user.md` 用 `PARTIAL`，不得标 `DONE`。集成验收补跑通过后，再把状态改为 `DONE` 并附验证记录。
