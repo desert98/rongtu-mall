@@ -1,5 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mall.mapper.OrderMapper">
-    <!-- TODO(desert98): 实现 insert / insertItem / findByUserId / findAll / findById / updateStatus / findItems，见 docs/roles/order.md -->
+
+    <insert id="insert" parameterType="com.mall.entity.Order"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO orders (user_id, order_time, total_amount, status, address)
+        VALUES (#{userId}, #{orderTime}, #{totalAmount}, #{status}, #{address})
+    </insert>
+
+    <insert id="insertItem" parameterType="com.mall.entity.OrderGood">
+        INSERT INTO orders_goods (order_id, good_id, purchase_quantity)
+        VALUES (#{orderId}, #{goodId}, #{purchaseQuantity})
+    </insert>
+
+    <select id="findByUserId" resultType="com.mall.entity.Order">
+        SELECT id, user_id, order_time, total_amount, status, address
+        FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY order_time DESC
+    </select>
+
+    <select id="findAll" resultType="com.mall.entity.Order">
+        SELECT id, user_id, order_time, total_amount, status, address
+        FROM orders
+        ORDER BY status ASC, order_time DESC
+    </select>
+
+    <select id="findById" resultType="com.mall.entity.Order">
+        SELECT id, user_id, order_time, total_amount, status, address
+        FROM orders
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE orders
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <select id="findItems" resultType="com.mall.vo.OrderItemVO">
+        SELECT og.good_id AS goodId,
+               g.name AS name,
+               g.price AS price,
+               g.picture_url AS pictureUrl,
+               og.purchase_quantity AS quantity,
+               g.price * og.purchase_quantity AS line_total
+        FROM orders_goods og
+        JOIN goods g ON g.id = og.good_id
+        WHERE og.order_id = #{orderId}
+        ORDER BY og.good_id ASC
+    </select>
+
 </mapper>
