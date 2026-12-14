@@ -8,6 +8,8 @@
 
 技术栈：Spring Boot 3.5.16 + MyBatis 3.0.5 + MySQL 8.0 + 原生 HTML/CSS/JS（Fetch）。
 
+数据库固定为 **MySQL 8.0**（MySQL Connector/J 9.7.0），默认连接串 `jdbc:mysql://127.0.0.1:3306/mall`；安装、初始化与验收命令见 `docs/environment.md`。不使用 MariaDB。
+
 开发、构建、验收脚本全部跨平台（Windows / macOS / Linux）：Windows 用 `mvnw.cmd` 与 `py -3`，Linux/macOS 用 `./mvnw` 与 `python3`；详见 `docs/environment.md`。
 
 ## 给人类的一句话
