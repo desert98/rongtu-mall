@@ -5,8 +5,8 @@
 ## 1. 开始
 
 ```text
-git clone https://github.com/desert98/youxuan-mall.git
-cd youxuan-mall
+git clone https://github.com/desert98/rongtu-mall.git
+cd rongtu-mall
 git fetch origin
 git switch feat/<模块>          # 四条分支已存在，都从 v0.2-skeleton 拉出
 git merge origin/main

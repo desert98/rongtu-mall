@@ -56,7 +56,7 @@
     mount.innerHTML = '';
 
     const header = el('header', 'site-header');
-    const brand = link(isAdminPage ? '/admin/order.html' : '/index.html', isAdminPage ? '优选商城后台' : '优选商城');
+    const brand = link(isAdminPage ? '/admin/order.html' : '/index.html', isAdminPage ? '绒途商城后台' : '绒途商城');
     brand.className = 'brand';
     header.appendChild(brand);
 

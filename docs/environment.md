@@ -138,7 +138,7 @@ mvnw.cmd -q -DskipTests package
 mvnw.cmd spring-boot:run
 ```
 
-也可直接运行 jar：`java -jar target/youxuan-mall-0.0.1-SNAPSHOT.jar`。
+也可直接运行 jar：`java -jar target/rongtu-mall-0.0.1-SNAPSHOT.jar`。
 
 服务默认 `http://127.0.0.1:8080`。
 

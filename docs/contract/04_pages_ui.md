@@ -25,7 +25,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>… - 优选商城</title>
+  <title>… - 绒途商城</title>
   <link rel="stylesheet" href="/css/common.css">
 </head>
 <body>
@@ -67,13 +67,13 @@
 
 **用户横栏**（`/index.html`、`/cart.html`、`/order.html`）：
 
-- 左：`优选商城`（链接 `/index.html`）。
+- 左：`绒途商城`（链接 `/index.html`）。
 - 右（已登录）：登录名、购物车图标（链接 `/cart.html`，上面覆盖数量角标 `cartCount`）、`我的订单`（`/order.html`）、`退出`（`POST /user/logout` 成功后回 `/index.html`）。
 - 右（未登录）：`登录`（`/login.html`）、`注册`（`/register.html`）。
 
 **管理员横栏**（`/admin/order.html`、`/admin/good.html`、`/admin/good_add.html`）：
 
-- 左：`优选商城后台`（链接 `/admin/order.html`）。
+- 左：`绒途商城后台`（链接 `/admin/order.html`）。
 - 右：登录名（admin）、一个列表链接、`退出`（`POST /admin/user/logout` 成功后回 `/index.html`）。
 - 列表链接：在 `/admin/order.html` 上显示 `上架商品列表`（`/admin/good.html`）；在 `/admin/good.html`、`/admin/good_add.html` 上显示 `订单列表`（`/admin/order.html`）。
 

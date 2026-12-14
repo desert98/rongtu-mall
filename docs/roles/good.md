@@ -58,7 +58,7 @@ docs/status/good.md
 
 - 管理员登录后 `/admin/good/list`、`/admin/good/add` 正常；新商品出现在后台和前台列表；普通用户访问后台接口 → 403。
 - 浏览器（管理员）：`/admin/good.html` 表格按上架时间降序；点“上架新商品”进 `/admin/good_add.html`；填表上架成功回列表。
-- 后台页面横栏显示“优选商城后台”、登录名、列表链接、退出（依赖 user.query，第 4 步后补验）。
+- 后台页面横栏显示“绒途商城后台”、登录名、列表链接、退出（依赖 user.query，第 4 步后补验）。
 - 新商品出现在 `/index.html` 宫格（依赖 cart 的前端实现）。
 
 ## 完成

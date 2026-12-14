@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.mall</groupId>
-    <artifactId>youxuan-mall</artifactId>
+    <artifactId>rongtu-mall</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>youxuan-mall</name>
-    <description>Java 开发实践课程设计：优选商城</description>
+    <name>rongtu-mall</name>
+    <description>Java 开发实践课程设计：绒途商城</description>
 
     <properties>
         <java.version>17</java.version>

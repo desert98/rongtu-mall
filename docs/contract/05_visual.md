@@ -55,15 +55,15 @@
 | `/admin/good_add.html` | 管理员 | `上架新商品` | `.page-head` |
 
 - 标题文字必须逐字一致；不要自创副标题、营销文案、面包屑。
-- 登录/注册页在表单卡片上方居中显示 `.auth-brand`，文字为 `优选商城`，纯视觉装饰。
+- 登录/注册页在表单卡片上方居中显示 `.auth-brand`，文字为 `绒途商城`，纯视觉装饰。
 - 其他页面使用 `.page-head` 包住唯一的 `.page-title`；标题下不要再加其他装饰线。
 
 ## 4. 组件规则
 
 ### 4.1 横栏（`header.js` 生成，页面不得自己复制）
 
-- 用户横栏：左边 `优选商城` → `/index.html`；右边登录态依次是登录名、购物车图标（链接 `/cart.html`，角标始终显示，包括 0）、`我的订单` → `/order.html`、`退出`；未登录时是 `登录` → `/login.html`、`注册` → `/register.html`。
-- 管理员横栏：左边 `优选商城后台` → `/admin/order.html`；右边是登录名、一个列表链接、`退出`。在 `/admin/order.html` 上链接文字是 `上架商品列表`；在 `/admin/good.html`、`/admin/good_add.html` 上是 `订单列表`。
+- 用户横栏：左边 `绒途商城` → `/index.html`；右边登录态依次是登录名、购物车图标（链接 `/cart.html`，角标始终显示，包括 0）、`我的订单` → `/order.html`、`退出`；未登录时是 `登录` → `/login.html`、`注册` → `/register.html`。
+- 管理员横栏：左边 `绒途商城后台` → `/admin/order.html`；右边是登录名、一个列表链接、`退出`。在 `/admin/order.html` 上链接文字是 `上架商品列表`；在 `/admin/good.html`、`/admin/good_add.html` 上是 `订单列表`。
 - 购物车图标由 `header.js` 输出内联 SVG（类 `.cart-icon`、`.cart-badge`），不用 emoji。
 - 页面上的 `<div id="site-header"></div>` 是唯一挂载点；不要自己写横栏 HTML、不要改 `header.js`。
 
@@ -88,7 +88,7 @@
 
 ```html
 <main class="container narrow auth-shell" id="page">
-  <div class="auth-brand">优选商城</div>
+  <div class="auth-brand">绒途商城</div>
   <form class="form auth-form">
     <h1 class="page-title">登录</h1>
     <div class="form-row">
@@ -194,7 +194,7 @@ formatDateTime("2026-12-17T10:00:00");  // "2026-12-17 10:00"
 
 ### 登录页 / 注册页
 
-顶部无横栏。`.container.narrow.auth-shell` → `.auth-brand`（`优选商城`）→ `.form.auth-form`（标题在卡片内）。登录页在输入和按钮之间放注册链接；注册页没有链接。
+顶部无横栏。`.container.narrow.auth-shell` → `.auth-brand`（`绒途商城`）→ `.form.auth-form`（标题在卡片内）。登录页在输入和按钮之间放注册链接；注册页没有链接。
 
 ### 购物车页 `/cart.html`
 

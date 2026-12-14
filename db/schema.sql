@@ -1,4 +1,4 @@
--- 优选商城建表脚本（4 张表，字段按任务书，不得擅自增删）
+-- 绒途商城建表脚本（4 张表，字段按任务书，不得擅自增删）
 -- 用法：mariadb -h127.0.0.1 -umall -pmall123456 mall < db/schema.sql
 
 CREATE DATABASE IF NOT EXISTS mall DEFAULT CHARACTER SET utf8mb4;
