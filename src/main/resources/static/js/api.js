@@ -1,6 +1,7 @@
 /*
- * 公共请求封装（冻结）。所有页面脚本必须使用 apiGet / apiPost，不要自己写 fetch。
- * 契约见 docs/contract/02_api.md 与 04_pages_ui.md。
+ * 公共请求与展示格式封装（冻结）。所有页面脚本必须使用 apiGet / apiPost，不要自己写 fetch。
+ * 金额、时间显示必须用 formatPrice / formatDateTime（契约 05_visual.md）。
+ * 接口契约见 docs/contract/02_api.md 与 04_pages_ui.md。
  */
 (function () {
   function toQuery(params) {
@@ -55,5 +56,20 @@
   };
   window.apiPost = function (url, params) {
     return request('POST', url, params);
+  };
+
+  /*
+   * 展示格式统一（视觉契约 05_visual.md）：所有页面用下面两个函数格式化金额与时间。
+   */
+  window.formatPrice = function (value) {
+    const number = Number(value);
+    return '¥' + (Number.isFinite(number) ? number.toFixed(2) : '0.00');
+  };
+
+  window.formatDateTime = function (value) {
+    if (value === null || value === undefined) {
+      return '';
+    }
+    return String(value).replace('T', ' ').slice(0, 16);
   };
 })();

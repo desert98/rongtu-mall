@@ -1,10 +1,20 @@
 /*
  * 公共横栏（冻结）：调 /user/query，注入 #site-header，负责页面登录守卫。
- * 契约见 docs/contract/04_pages_ui.md。
+ * 契约见 docs/contract/04_pages_ui.md 与 05_visual.md。
  * 页面脚本在购物车数量变化后调用 window.refreshHeader()。
+ *
+ * 购物车用内联 SVG 而不是 emoji，保证 Windows / Linux / macOS 渲染一致。
  */
 (function () {
   const isAdminPage = location.pathname.indexOf('/admin/') === 0;
+  const CART_ICON_SVG =
+    '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true" focusable="false">' +
+    '<path d="M3 4h2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6"/>' +
+    '<circle cx="9.5" cy="19.5" r="1.2"/>' +
+    '<circle cx="17.5" cy="19.5" r="1.2"/>' +
+    '</svg>';
   let currentUser = null;
 
   function el(tag, className, text) {
@@ -25,7 +35,7 @@
   }
 
   function logoutLink(url) {
-    const a = link('javascript:void(0)', '退出');
+    const a = link('#', '退出');
     a.addEventListener('click', async function (event) {
       event.preventDefault();
       try {
@@ -65,11 +75,20 @@
     } else if (currentUser && currentUser.login) {
       nav.appendChild(el('span', 'nav-user', currentUser.name));
 
+      const cartCount = currentUser.cartCount || 0;
       const cartLink = el('a', 'cart-link');
       cartLink.href = '/cart.html';
       cartLink.title = '购物车';
-      cartLink.appendChild(el('span', 'cart-icon', '🛒'));
-      cartLink.appendChild(el('span', 'cart-badge', String(currentUser.cartCount || 0)));
+      cartLink.setAttribute('aria-label', '购物车（' + cartCount + ' 件）');
+
+      const cartIcon = el('span', 'cart-icon');
+      cartIcon.innerHTML = CART_ICON_SVG;
+      cartLink.appendChild(cartIcon);
+
+      const cartBadge = el('span', 'cart-badge', String(cartCount));
+      cartBadge.setAttribute('aria-hidden', 'true');
+      cartLink.appendChild(cartBadge);
+
       nav.appendChild(cartLink);
 
       nav.appendChild(link('/order.html', '我的订单'));

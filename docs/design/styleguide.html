@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>优选商城 · 视觉参考</title>
+  <link rel="stylesheet" href="../../src/main/resources/static/css/common.css">
+  <style>
+    /* 仅本参考页使用，不属于系统页面；系统页面不要复制这里的 guide-* 样式。 */
+    .guide-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .guide-top {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guide-kicker {
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .guide-title {
+      margin: 10px 0;
+      color: var(--ink);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .guide-lead {
+      max-width: 700px;
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .guide-note {
+      margin-top: 12px;
+      color: var(--ink-3);
+      font-size: 13px;
+    }
+
+    code {
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .guide-section {
+      margin-top: 42px;
+    }
+
+    .guide-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .guide-section-title::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--brand);
+    }
+
+    .guide-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .guide-swatch {
+      padding: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+
+    .guide-swatch-color {
+      height: 56px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(0, 0, 0, .04);
+      border-radius: 8px;
+    }
+
+    .guide-swatch-name {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .guide-swatch-code {
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .guide-frame {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .guide-frame .site-header {
+      position: static;
+    }
+
+    .guide-caption {
+      margin-top: 10px;
+      color: var(--ink-2);
+      font-size: 12px;
+    }
+
+    .guide-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .guide-type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 28px;
+    }
+
+    .guide-type-row .page-title {
+      margin: 0;
+    }
+
+    .guide-form-wrap {
+      max-width: 420px;
+    }
+
+    .guide-tight .table-wrap + .summary,
+    .guide-tight .summary + .address {
+      margin-top: 12px;
+    }
+
+    .guide-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    @media (max-width: 640px) {
+      .guide-wrap {
+        padding: 24px 16px 48px;
+      }
+
+      .guide-title {
+        font-size: 28px;
+      }
+
+      .guide-swatches {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="guide-wrap">
+  <header class="guide-top">
+    <p class="guide-kicker">YOUXUAN MALL / VISUAL BASELINE</p>
+    <h1 class="guide-title">优选商城 · 视觉参考</h1>
+    <p class="guide-lead">
+      这是内部视觉参考页，不属于系统页面。页面的颜色、字号、间距、按钮、表格、订单卡片都以本页和
+      <code>common.css</code> 为准；规则与页面配方见 <code>docs/contract/05_visual.md</code>。
+    </p>
+    <p class="guide-note">系统页面不要复制这里的 <code>guide-*</code> 样式，只使用 common.css 的类与变量。</p>
+  </header>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">色板</h2>
+    <div class="guide-swatches">
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--bg)"></div>
+        <div class="guide-swatch-name">页面底色</div>
+        <div class="guide-swatch-code">--bg #F6F4EF</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--surface)"></div>
+        <div class="guide-swatch-name">卡片表面</div>
+        <div class="guide-swatch-code">--surface #FFFFFF</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--surface-2)"></div>
+        <div class="guide-swatch-name">次级表面</div>
+        <div class="guide-swatch-code">--surface-2 #FBF9F5</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--ink)"></div>
+        <div class="guide-swatch-name">主文字</div>
+        <div class="guide-swatch-code">--ink #1F1D1A</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--ink-2)"></div>
+        <div class="guide-swatch-name">辅助文字</div>
+        <div class="guide-swatch-code">--ink-2 #635D54</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--brand)"></div>
+        <div class="guide-swatch-name">品牌红</div>
+        <div class="guide-swatch-code">--brand #C53D2F</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--brand-strong)"></div>
+        <div class="guide-swatch-name">品牌深红</div>
+        <div class="guide-swatch-code">--brand-strong #A93226</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--brand-soft)"></div>
+        <div class="guide-swatch-name">品牌浅底</div>
+        <div class="guide-swatch-code">--brand-soft #FDECE9</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--success)"></div>
+        <div class="guide-swatch-name">成功 / 已发货</div>
+        <div class="guide-swatch-code">--success #1F7A4D</div>
+      </div>
+      <div class="guide-swatch">
+        <div class="guide-swatch-color" style="background: var(--warning)"></div>
+        <div class="guide-swatch-name">待处理 / 未发货</div>
+        <div class="guide-swatch-code">--warning #8A5D12</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">字号与价格</h2>
+    <div class="guide-type-row">
+      <h1 class="page-title">页面标题</h1>
+      <span class="price price-lg">¥1,299.00</span>
+      <span class="price">¥199.00</span>
+      <span class="muted">辅助说明文字 14px</span>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">横栏</h2>
+    <div class="guide-stack">
+      <div>
+        <div class="guide-frame">
+          <header class="site-header">
+            <a class="brand" href="/index.html">优选商城</a>
+            <nav class="nav">
+              <span class="nav-user">alice</span>
+              <a class="cart-link" href="/cart.html" aria-label="购物车（3 件）" title="购物车">
+                <span class="cart-icon">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                       stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                       aria-hidden="true" focusable="false">
+                    <path d="M3 4h2l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6"/>
+                    <circle cx="9.5" cy="19.5" r="1.2"/>
+                    <circle cx="17.5" cy="19.5" r="1.2"/>
+                  </svg>
+                </span>
+                <span class="cart-badge" aria-hidden="true">3</span>
+              </a>
+              <a href="/order.html">我的订单</a>
+              <a href="#">退出</a>
+            </nav>
+          </header>
+        </div>
+        <p class="guide-caption">用户横栏（登录态）。未登录时右侧只有「登录」「注册」两个链接。</p>
+      </div>
+      <div>
+        <div class="guide-frame">
+          <header class="site-header">
+            <a class="brand" href="/admin/order.html">优选商城后台</a>
+            <nav class="nav">
+              <span class="nav-user">admin</span>
+              <a href="/admin/good.html">上架商品列表</a>
+              <a href="#">退出</a>
+            </nav>
+          </header>
+        </div>
+        <p class="guide-caption">管理员横栏。上架商品页把链接换成「订单列表」。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">按钮</h2>
+    <div class="guide-row" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <button class="btn btn-primary" type="button">主要操作</button>
+      <button class="btn" type="button">次要操作</button>
+      <button class="btn btn-soft" type="button">加入购物车</button>
+      <button class="btn btn-primary btn-small" type="button">发货</button>
+      <button class="btn btn-small" type="button">重置</button>
+      <button class="btn" type="button" disabled>禁用</button>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">登录 / 注册表单</h2>
+    <div class="guide-form-wrap">
+      <div class="auth-brand">优选商城</div>
+      <form class="form auth-form" onsubmit="return false">
+        <h1 class="page-title">登录</h1>
+        <div class="form-row">
+          <label for="guide-name">用户名</label>
+          <input id="guide-name" type="text" placeholder="请输入用户名">
+        </div>
+        <div class="form-row">
+          <label for="guide-password">密码</label>
+          <input id="guide-password" type="password" placeholder="请输入密码">
+        </div>
+        <p class="form-note">还没有账号？<a href="#">立即注册</a></p>
+        <p class="msg-error">用户名或密码错误</p>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">登录</button>
+          <button class="btn" type="reset">重置</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">商品宫格</h2>
+    <div class="grid">
+      <article class="product-card">
+        <img src="../../src/main/resources/static/images/g01.jpg" alt="无线蓝牙耳机">
+        <div class="product-body">
+          <h3 class="product-name">无线蓝牙耳机</h3>
+          <div class="product-price-row">
+            <span class="price">¥199.00</span>
+          </div>
+          <button class="btn btn-soft btn-block" type="button">加入购物车</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="../../src/main/resources/static/images/g02.jpg" alt="机械键盘">
+        <div class="product-body">
+          <h3 class="product-name">机械键盘</h3>
+          <div class="product-price-row">
+            <span class="price">¥329.00</span>
+          </div>
+          <button class="btn btn-soft btn-block" type="button">加入购物车</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="../../src/main/resources/static/images/g03.jpg" alt="电竞鼠标">
+        <div class="product-body">
+          <h3 class="product-name">电竞鼠标</h3>
+          <div class="product-price-row">
+            <span class="price">¥129.00</span>
+          </div>
+          <button class="btn btn-soft btn-block" type="button">加入购物车</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <img src="../../src/main/resources/static/images/g04.jpg" alt="保温杯">
+        <div class="product-body">
+          <h3 class="product-name">保温杯</h3>
+          <div class="product-price-row">
+            <span class="price">¥89.00</span>
+          </div>
+          <button class="btn btn-soft btn-block" type="button">加入购物车</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">购物车表格与摘要</h2>
+    <div class="guide-tight">
+      <div class="page-head">
+        <h1 class="page-title">购物车</h1>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>图片</th>
+              <th class="num">单价</th>
+              <th class="num">购买数量</th>
+              <th class="num">商品总价</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>无线蓝牙耳机</td>
+              <td><img src="../../src/main/resources/static/images/g01.jpg" alt="无线蓝牙耳机"></td>
+              <td class="num">¥199.00</td>
+              <td class="num">2</td>
+              <td class="num"><span class="price">¥398.00</span></td>
+            </tr>
+            <tr>
+              <td>机械键盘</td>
+              <td><img src="../../src/main/resources/static/images/g02.jpg" alt="机械键盘"></td>
+              <td class="num">¥329.00</td>
+              <td class="num">1</td>
+              <td class="num"><span class="price">¥329.00</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="summary">
+        <span class="summary-label">订单总价</span>
+        <span class="price price-lg">¥727.00</span>
+      </div>
+      <div class="address"><strong>收货地址：</strong>河南省郑州市金水区北环路36号华北水利水电大学</div>
+      <div class="actions actions-end">
+        <button class="btn btn-primary" type="button">提交订单</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">订单卡片（我的订单）</h2>
+    <div class="order-list">
+      <article class="order-card">
+        <header class="order-card-head">
+          <div class="order-meta">
+            <span class="order-id">订单 #12</span>
+            <span class="order-time">2026-12-17 10:00</span>
+          </div>
+          <span class="badge badge-pending">未发货</span>
+        </header>
+        <div class="order-items">
+          <div class="order-item">
+            <img src="../../src/main/resources/static/images/g01.jpg" alt="无线蓝牙耳机">
+            <div class="order-item-info">
+              <div class="order-item-name">无线蓝牙耳机</div>
+              <div class="order-item-sub">单价 ¥199.00 × 2</div>
+            </div>
+            <span class="price">¥398.00</span>
+          </div>
+          <div class="order-item">
+            <img src="../../src/main/resources/static/images/g02.jpg" alt="机械键盘">
+            <div class="order-item-info">
+              <div class="order-item-name">机械键盘</div>
+              <div class="order-item-sub">单价 ¥329.00 × 1</div>
+            </div>
+            <span class="price">¥329.00</span>
+          </div>
+        </div>
+        <footer class="order-card-foot">
+          <span class="order-address">收货地址：河南省郑州市金水区北环路36号华北水利水电大学</span>
+          <span class="order-total">订单总额 <span class="price">¥727.00</span></span>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">管理员订单表格</h2>
+    <div class="page-head">
+      <h1 class="page-title">订单列表</h1>
+    </div>
+    <div class="table-wrap">
+      <table class="table table-wide">
+        <thead>
+          <tr>
+            <th>购买人</th>
+            <th>商品</th>
+            <th class="num">订单总额</th>
+            <th>下单时间</th>
+            <th>收货地址</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>alice</td>
+            <td>
+              <div class="order-lines">
+                <span class="order-line"><strong>无线蓝牙耳机</strong> ¥199.00 × 2</span>
+                <span class="order-line"><strong>机械键盘</strong> ¥329.00 × 1</span>
+              </div>
+            </td>
+            <td class="num"><span class="price">¥727.00</span></td>
+            <td class="nowrap">2026-12-17 10:00</td>
+            <td>河南省郑州市金水区北环路36号</td>
+            <td><span class="badge badge-pending">未发货</span></td>
+            <td><button class="btn btn-primary btn-small" type="button">发货</button></td>
+          </tr>
+          <tr>
+            <td>bob</td>
+            <td>
+              <div class="order-lines">
+                <span class="order-line"><strong>保温杯</strong> ¥89.00 × 1</span>
+              </div>
+            </td>
+            <td class="num"><span class="price">¥89.00</span></td>
+            <td class="nowrap">2026-12-16 18:30</td>
+            <td>河南省郑州市高新区科学大道</td>
+            <td><span class="badge badge-shipped">已发货</span></td>
+            <td><span class="muted">已发货</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="guide-section">
+    <h2 class="guide-section-title">提示、状态与空状态</h2>
+    <div class="guide-stack">
+      <div class="guide-messages">
+        <p class="msg-error">用户名或密码错误</p>
+        <p class="msg-success">注册成功，请登录。</p>
+      </div>
+      <div class="empty">购物车还是空的，去首页逛逛吧。</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

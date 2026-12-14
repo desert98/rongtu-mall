@@ -2,7 +2,7 @@
 
 - 认领名：`singen78` / `用户` / `user` / `feat/user`
 - 分支：`feat/user`
-- 必读：`docs/contract/02_api.md` 的通用约定与接口 1、3、4、5、6、9；`docs/contract/03_session_auth.md`；`docs/contract/04_pages_ui.md` 的页面骨架、登录页、注册页；`docs/contract/01_database.md` 的 users 表与实体。
+- 必读：`docs/contract/02_api.md` 的通用约定与接口 1、3、4、5、6、9；`docs/contract/03_session_auth.md`；`docs/contract/04_pages_ui.md` 的页面骨架、登录页、注册页；`docs/contract/05_visual.md`（视觉与标题，对照 `docs/design/styleguide.html`）；`docs/contract/01_database.md` 的 users 表与实体。
 
 ## 所有权（只能改这些文件）
 
@@ -31,7 +31,7 @@ docs/status/user.md
    - `register`：调 service，成功 `Result.ok()`。
    - `logout`：同时映射 `/user/logout` 与 `/admin/user/logout`，`session.invalidate()`。
    - `getAddress`：返回 Session 用户的 `address` 字符串。
-4. **页面**：`login.html` + `login.js`、`register.html` + `register.js`，按 `04_pages_ui.md` 的布局与跳转约定。用 `api.js`，不自己写 fetch；不写横栏。
+4. **页面**：`login.html` + `login.js`、`register.html` + `register.js`，按 `04_pages_ui.md` 的布局与跳转约定，并按 `05_visual.md` 实现视觉（品牌字、标题、表单与按钮）。用 `api.js`，不自己写 fetch；不写横栏。
 5. 更新 `docs/status/user.md`（状态、验证记录、阻塞）。
 
 ## 依赖

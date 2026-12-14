@@ -1,5 +1,7 @@
 # 契约 · 页面与公共前端
 
+视觉与排版（色板、字号、标题文字、按钮、卡片、表格、徽章、标题位置）以 `05_visual.md` 和[视觉参考页](../design/styleguide.html)为准；本文件定义页面清单、页面骨架、接口调用与交互，不重复视觉细节。
+
 ## 页面清单（8 个，全在 `src/main/resources/static/`）
 
 | 页面 | 路径 | owner | 是否含横栏 |
@@ -41,7 +43,7 @@
 
 - 登录/注册页只有 `api.js` + `login.js` / `register.js`，没有 `header.js`。
 - 公共横栏只由 `static/js/header.js` 生成，页面不得自己复制横栏 HTML。
-- 页面专属样式写在页面内 `<style>` 中；不要改 `common.css`。
+- 页面内 `<style>` 只允许布局补充（列宽、对齐、间距）；颜色、字号、圆角、阴影、按钮、卡片、表格外观全部来自 `common.css`。不要改 `common.css`，需要新视觉语法走 CR。
 
 ## 公共前端文件（main 维护者独占）
 
@@ -53,8 +55,9 @@
 - `code=401` → 跳 `/login.html`（登录页/注册页自身除外）。
 - `code=403` → 跳 `/index.html`。
 - 网络错误或响应不是 JSON 时抛异常，由页面提示。
+- 提供全局 `formatPrice(value)`（`¥` + 两位小数）和 `formatDateTime(value)`（`YYYY-MM-DD HH:mm`）。页面显示金额、时间必须用这两个函数，见 `05_visual.md`。
 
-页面脚本必须用这两个函数，不要自己写 `fetch`。
+页面脚本必须用 `apiGet` / `apiPost`，不要自己写 `fetch`。
 
 ### `static/js/header.js`
 
@@ -76,13 +79,7 @@
 
 ### `static/css/common.css`
 
-提供下列类，页面直接使用：
-
-- 布局：`.container`（限宽居中）、`.narrow`（表单窄容器）、`.site-header`、`.brand`、`.nav`、`.nav a`、`.nav-user`、`.cart-link`、`.cart-badge`
-- 商品：`.grid`（宫格）、`.product-card`、`.product-card img`、`.price`、`.page-title`
-- 表格：`.table`、`.table th`、`.table td`
-- 表单与按钮：`.form`、`.form-row`、`.btn`、`.btn-primary`、`.msg-error`、`.msg-success`、`.empty`
-- 下单/购物车信息：`.summary`、`.address`
+视觉基线与组件库，变量在 `:root`。完整类清单、组件规则、页面配方与代码片段以 `05_visual.md` 为准；页面必须使用这些类，不得另立一套颜色/字号/圆角/阴影。
 
 ## 各页面布局（按任务书，不得增删功能）
 
@@ -146,6 +143,6 @@
 
 ## 其他
 
-- 所有金额显示保留两位小数（`Number(x).toFixed(2)`）。
+- 所有金额用 `formatPrice` 显示，时间用 `formatDateTime` 显示；格式见 `05_visual.md`。
 - 页面无需登录即可打开静态文件；权限由接口与 `header.js` 守卫。
 - 不使用任何前端框架、构建工具、npm 包；所有 JS 为原生。

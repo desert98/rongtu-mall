@@ -2,7 +2,7 @@
 
 - 认领名：`desert98` / `订单` / `order` / `feat/order`
 - 分支：`feat/order`
-- 必读：`docs/contract/01_database.md` 的 orders / orders_goods；`docs/contract/02_api.md` 的通用约定与接口 10、11、12、13；`docs/contract/03_session_auth.md`；`docs/contract/04_pages_ui.md` 的订单列表页、管理员订单列表页。
+- 必读：`docs/contract/01_database.md` 的 orders / orders_goods；`docs/contract/02_api.md` 的通用约定与接口 10、11、12、13；`docs/contract/03_session_auth.md`；`docs/contract/04_pages_ui.md` 的订单列表页、管理员订单列表页；`docs/contract/05_visual.md`（视觉与标题，对照 `docs/design/styleguide.html`）。
 - 附加身份：`desert98` 的 Agent 同时是 `main` 维护者，合并、CR、共享文件按 `docs/roles/maintainer.md` 执行（当前文档不重复）。
 
 ## 所有权（只能改这些文件）
@@ -36,7 +36,7 @@ docs/status/order.md
 4. **页面**
    - `order.html` + `order.js`：用户横栏、订单列表（订单编号、商品名、单价、购买数量、订单总额、下单时间、地址、状态文字）。
    - `admin/order.html` + `admin-order.js`：管理员横栏、所有用户订单表格（购买人登录名、商品名、单价、数量、总额、时间、地址、状态、操作）；未发货显示 `发货` 按钮，已发货显示文字 `已发货`；点击发货调 `/admin/order/deliver`，成功后把按钮换成文字。
-   - 按 `04_pages_ui.md` 的骨架与布局，用 `api.js`。
+   - 按 `04_pages_ui.md` 的骨架与布局、`05_visual.md` 的视觉实现，用 `api.js`。
 5. 更新 `docs/status/order.md`（状态、验证记录、阻塞）。
 
 ## 依赖

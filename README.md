@@ -32,7 +32,8 @@
 | `docs/goal.md` | 目标、硬约束、功能归属、全局验收 |
 | `docs/protocol.md` | 分支、PR、依赖与合并顺序、两层验收、CR、跨模块依赖 |
 | `docs/environment.md` | 环境自检与补齐、建库、启动、验收命令 |
-| `docs/contract/` | 冻结的契约（数据库 / 接口 / 会话 / 页面） |
+| `docs/contract/` | 冻结的契约（数据库 / 接口 / 会话 / 页面 / 视觉） |
+| `docs/design/` | 视觉参考页 `styleguide.html`（不属于系统页面） |
 | `docs/roles/` | 四个模块的责任、所有权、验收 |
 | `docs/status/` | 各模块当前状态（由 owner 维护） |
 | `docs/changes/` | 契约变更请求（CR） |

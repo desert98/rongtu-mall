@@ -34,6 +34,7 @@ python scripts/whoami.py <名字>        # Windows: py -3 scripts/whoami.py <名
 - 不改 4 张表结构；不改 URL、Controller 类名与方法名；不做任务书之外的功能。
 - 不引入 `docs/environment.md`「版本红线」之外的依赖。
 - 分层：controller 只收请求/发响应，service 写业务与事务，mapper 只写 SQL。
+- 页面视觉只用 `common.css` 的类与变量；不自造颜色、字号、圆角、阴影，不复制视觉参考页的 `guide-*` 样式；需要新组件走 CR。页面必须读 `docs/contract/05_visual.md`。
 
 ## 契约有问题时
 

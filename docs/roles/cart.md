@@ -2,7 +2,7 @@
 
 - 认领名：`chen-codes629` / `购物车` / `cart` / `feat/cart`
 - 分支：`feat/cart`
-- 必读：`docs/contract/02_api.md` 的通用约定与接口 1、7、8、10（下单按钮流程）；`docs/contract/03_session_auth.md` 的 Session/CART 部分；`docs/contract/04_pages_ui.md` 的首页、购物车页、公共前端；`docs/contract/01_database.md` 的 goods 表。
+- 必读：`docs/contract/02_api.md` 的通用约定与接口 1、7、8、10（下单按钮流程）；`docs/contract/03_session_auth.md` 的 Session/CART 部分；`docs/contract/04_pages_ui.md` 的首页、购物车页、公共前端；`docs/contract/05_visual.md`（视觉与标题，对照 `docs/design/styleguide.html`）；`docs/contract/01_database.md` 的 goods 表。
 
 ## 所有权（只能改这些文件）
 
@@ -31,7 +31,7 @@ docs/status/cart.md
 3. **页面**
    - `index.html` + `index.js`：用户横栏（`header.js` 注入）、商品宫格（图片、名称、单价、`加入购物车` 按钮）；加载时调 `/good/list`；点击调 `/cart/add`（`goodId`、`name`、`quantity=1`），成功后调 `refreshHeader()` 更新角标。
    - `cart.html` + `cart.js`：用户横栏、表格（名称/图片/单价/购买数量/商品总价）、订单总价、收货地址（`/user/getAddress`）、`提交订单` 按钮（`/order/add`，成功后 `/order.html`）。
-   - 按 `04_pages_ui.md` 的骨架与布局，用 `api.js`；登录守卫由 `header.js` 处理。
+   - 按 `04_pages_ui.md` 的骨架与布局、`05_visual.md` 的视觉实现，用 `api.js`；登录守卫由 `header.js` 处理。
 4. 更新 `docs/status/cart.md`（状态、验证记录、阻塞）。
 
 ## 依赖
