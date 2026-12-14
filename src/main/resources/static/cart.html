@@ -9,7 +9,36 @@
 <body>
 <div id="site-header"></div>
 <main class="container" id="page">
-  <!-- TODO(chen-codes629): 购物车表格、订单总价、收货地址、提交订单按钮，契约见 docs/contract/04_pages_ui.md -->
+  <div class="page-head">
+    <h1 class="page-title">购物车</h1>
+  </div>
+
+  <div class="table-wrap" id="cart-table" hidden>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>名称</th>
+          <th>图片</th>
+          <th class="num">单价</th>
+          <th class="num">购买数量</th>
+          <th class="num">商品总价</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+  </div>
+  <p class="empty" id="cart-empty" hidden>购物车为空</p>
+
+  <div class="summary">
+    <span class="summary-label">订单总价</span>
+    <span class="price price-lg" id="total-price">¥0.00</span>
+  </div>
+  <div class="address"><strong>收货地址：</strong><span id="address"></span></div>
+
+  <p class="msg-error" id="msg" role="alert"></p>
+  <div class="actions actions-end">
+    <button class="btn btn-primary" type="button" id="submit-order" disabled>提交订单</button>
+  </div>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>

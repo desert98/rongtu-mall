@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /**
- * 骨架占位：由 chen-codes629 实现，方法名与路径冻结。见 docs/roles/cart.md。
+ * 购物车接口，方法名与路径冻结。见 docs/roles/cart.md。
  */
 @RestController
 public class CartController {
@@ -28,11 +28,13 @@ public class CartController {
                                            @RequestParam("name") String name,
                                            @RequestParam("quantity") Integer quantity,
                                            HttpSession session) {
-        return Result.of(501, "TODO(chen-codes629): CartController.add", null);
+        // name 按任务书接收，商品名称以 goods 表为准，这里不使用。
+        CartSummary summary = cartService.add(session, goodId, quantity);
+        return Result.ok(Map.<String, Object>of("cartCount", summary.getCartCount()));
     }
 
     @GetMapping("/cart/list")
     public Result<CartSummary> list(HttpSession session) {
-        return Result.of(501, "TODO(chen-codes629): CartController.list", null);
+        return Result.ok(cartService.summary(session));
     }
 }

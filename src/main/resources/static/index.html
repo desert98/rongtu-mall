@@ -9,7 +9,8 @@
 <body>
 <div id="site-header"></div>
 <main class="container" id="page">
-  <!-- TODO(chen-codes629): 商品宫格（图片、名称、单价、加入购物车按钮），契约见 docs/contract/04_pages_ui.md -->
+  <p class="msg-error" id="msg" role="alert"></p>
+  <!-- 商品宫格由 js/index.js 渲染：加载 /good/list，有商品时放 .grid，没有时放 .empty -->
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>
