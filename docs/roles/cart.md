@@ -41,33 +41,20 @@ docs/status/cart.md
 
 ## 独立验收（不依赖其他模块）
 
-```bash
-./mvnw -q -DskipTests package
-curl -s -X POST -d 'goodId=1&name=x&quantity=1' http://127.0.0.1:8080/cart/add
-# 未登录期望 401
-curl -s http://127.0.0.1:8080/cart/list
-# 未登录期望 401
-```
+先按 `docs/environment.md` 构建并启动服务，然后运行 `scripts/check.py cart-independent`：
+
+- 未登录 `/cart/add`、`/cart/list` → 401。
 
 已登录的购物车链路要 user 登录和 good 的商品数据，没有能单独完成的业务验收。
 
 ## 集成验收（依赖 user 登录/getAddress、good；页面横栏依赖 user.query）
 
-```bash
-# user 与 good 已合入 main 后，在自己的分支 merge main 再测
-curl -s -c /tmp/u.jar -X POST -d 'name=alice&password=pw&address=郑州' http://127.0.0.1:8080/user/register
-curl -s -c /tmp/u.jar -X POST -d 'name=alice&password=pw' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/u.jar -X POST -d 'goodId=1&name=x&quantity=2' http://127.0.0.1:8080/cart/add
-# 期望 code=0, data.cartCount=2
-curl -s -b /tmp/u.jar -X POST -d 'goodId=1&name=x&quantity=1' http://127.0.0.1:8080/cart/add
-# 期望 cartCount=3
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/cart/list
-# 期望 items 一项，quantity=3，totalPrice=price*3
-```
+运行 `scripts/check.py cart-flow`：
 
+- 覆盖：注册/登录、加购 2 件、再加 1 件累加、`/cart/list` 的数量与总价（单价×3）、`/user/getAddress`。
 - 浏览器：登录后 `/index.html` 宫格、加购后角标增加；`/cart.html` 展示表格、总价、地址、`提交订单` 按钮。
 - 页面横栏与登录态显示依赖 user 的 `/user/query`（第 4 步），在此之前页面级验收标待验。
-- `提交订单` 成功跳 `/order.html` 依赖 order 模块（第 5 步）；按钮和请求参数可先验，成功跳转等 order 合入后补跑。
+- `提交订单` 成功跳 `/order.html` 依赖 order 模块（第 5 步）；按钮和请求参数可先验，成功跳转等 order 合入后用 `order-flow` / `full` 补跑。
 
 ## 完成
 

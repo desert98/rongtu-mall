@@ -46,35 +46,20 @@ docs/status/order.md
 
 ## 独立验收（不依赖其他模块）
 
-```bash
-./mvnw -q -DskipTests package
-curl -s -X POST http://127.0.0.1:8080/order/add
-# 未登录期望 401
-curl -s http://127.0.0.1:8080/order/list
-# 未登录期望 401
-curl -s -X POST -d 'orderId=1' http://127.0.0.1:8080/admin/order/deliver
-# 未登录期望 401
-```
+先按 `docs/environment.md` 构建并启动服务，然后运行 `scripts/check.py order-independent`：
+
+- 未登录 `/order/add`、`/order/list`、`/admin/order/deliver` → 401。
 
 order 的全部业务验收都要 user 登录、cart 购物车、good 商品数据，没有能单独完成的部分。
 
 ## 集成验收（依赖 user、good、cart 全部合入；按 protocol 第 5 步）
 
-```bash
-# 四个模块都在 main 后
-curl -s -c /tmp/u.jar -X POST -d 'name=alice&password=pw' http://127.0.0.1:8080/user/login
-curl -s -c /tmp/a.jar -X POST -d 'name=admin&password=123456' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/a.jar http://127.0.0.1:8080/admin/order/list
-# 期望 code=0，数组，未发货在前
-```
+运行 `scripts/check.py order-flow`：
 
-- 购物车非空 → `/order/add` 成功返回 `orderId`；`/cart/list` 变空。
-- `/order/list` 只返回自己的订单，含 items；下单用户地址与总额正确。
-- 管理员 `/admin/order/list` 含所有订单、带 `userName`；`/admin/order/deliver` 后状态变 true；重复调用仍成功。
-- 普通用户调 `/admin/order/list` 返回 403；未登录调 `/order/list` 返回 401。
+- 覆盖：注册/登录、加购、`/order/add` 成功并清空购物车、`/order/list` 金额/地址/状态、普通用户访问后台 403、管理员 `/admin/order/list` 含 `userName`、发货、重复发货幂等、发货后状态与排序。
 - 页面：`/order.html`、`/admin/order.html` 布局、按钮、状态文字、排序正确；横栏依赖 user.query。
-- 最终门：四个模块都在 main 后跑 `bash scripts/check.sh` 全绿。
+- 最终门：四个模块都在 main 后运行 `scripts/check.py full`，全绿。
 
 ## 完成
 
-业务验收依赖 user/good/cart 全部合入（第 5 步），在此之前 `docs/status/order.md` 只能是 `TODO` / `PARTIAL`，不能标 `DONE`。集成验收通过且 `scripts/check.sh` 全绿后，再把状态改为 `DONE` 并附验证记录。
+业务验收依赖 user/good/cart 全部合入（第 5 步），在此之前 `docs/status/order.md` 只能是 `TODO` / `PARTIAL`，不能标 `DONE`。集成验收通过且 `scripts/check.py full` 全绿后，再把状态改为 `DONE` 并附验证记录。

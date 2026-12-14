@@ -1,6 +1,6 @@
 # 契约 · 数据库
 
-真源：`db/schema.sql`（建表）、`db/seed.sql`（演示数据）。两者由 main 维护者独占，需要改走 CR。
+真源：`db/schema.sql`（建表）、`db/seed.sql`（演示数据）。两者由 main 维护者独占，需要改走 CR。创建库与本地账号的初始化脚本是 `db/create_database.sql`（不属于 4 张表的定义，但也由维护者独占）。
 
 ## 约定
 

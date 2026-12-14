@@ -30,9 +30,9 @@
 
 ## 全局完成定义
 
-1. `./mvnw -q -DskipTests package` 成功（JDK 17–25）。
+1. 按 `docs/environment.md` 构建成功（JDK 17–25；Linux/macOS `./mvnw`，Windows `mvnw.cmd`）。
 2. 在空库上执行 `db/schema.sql`、`db/seed.sql` 成功。
-3. 启动后运行 `bash scripts/check.sh`，全部 PASS。
+3. 启动后运行 `scripts/check.py full`，全部 PASS。
 4. 8 个页面在浏览器中按任务书布局可用，9 个功能端到端走通。
 5. 4 张表、15 个接口、8 个页面与契约一致；没有多做功能。
 6. `docs/status/` 四个文件都标 `DONE`。

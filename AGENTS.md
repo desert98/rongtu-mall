@@ -6,8 +6,10 @@
 
 调用方会给你一个名字（GitHub 用户名、模块名或分支名，例如 `singen78` / `用户` / `user` / `feat/user`）。
 
-```bash
-grep -i '<名字>' docs/roster.md
+打开 `docs/roster.md`，找到包含这个名字的那一行。装了 Python 3 也可以运行：
+
+```
+python scripts/whoami.py <名字>        # Windows: py -3 scripts/whoami.py <名字>
 ```
 
 - 命中一行 → 该行的分支和角色文件就是你的身份。
@@ -43,8 +45,8 @@ grep -i '<名字>' docs/roster.md
 - 禁止直接 push `main`、禁止 `--force`、禁止 merge 别人的 `feat/*`。
 - 禁止 `git add -A` / `git add .`；只 `git add <自己改的文件>`。
 - 提交信息：`feat(<模块>): <一句话>`。
-- 开工先 `git fetch origin && git merge origin/main`；完成后开 PR，等 main 维护者合并。
+- 开工先 `git fetch origin`，再 `git merge origin/main`；完成后开 PR，等 main 维护者合并。
 
 ## 完成
 
-角色文件的验收项全过；更新 `docs/status/<模块>.md`；提交、推送、开 PR。验收脚本见 `docs/environment.md` 与 `scripts/check.sh`。
+角色文件的验收项全过；更新 `docs/status/<模块>.md`；提交、推送、开 PR。验收脚本见 `docs/environment.md` 与 `scripts/check.py`（Windows / Linux / macOS 都能跑）。

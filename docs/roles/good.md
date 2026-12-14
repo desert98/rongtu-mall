@@ -45,26 +45,18 @@ docs/status/good.md
 
 ## 独立验收（不依赖其他模块）
 
-```bash
-./mvnw -q -DskipTests package
+先按 `docs/environment.md` 构建并启动服务，然后运行 `scripts/check.py good-independent`：
 
-# 启动后
-curl -s http://127.0.0.1:8080/good/list
-# 期望 code=0，含 12 个商品，releaseTime 降序
-
-# 未登录访问后台接口被拦截器挡住（不依赖 user 实现）
-curl -s http://127.0.0.1:8080/admin/good/list
-# 期望 code=401
-
-# 图片静态资源可访问
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/images/g01.jpg
-# 期望 200
-```
+- `/good/list`：≥12 个、按上架时间降序。
+- 未登录 `/admin/good/list` → 401。
+- 图片 `/images/g01.jpg` 可访问（200）。
+- 后台页面横栏和上架页面需要登录，放到集成验收。
 
 ## 集成验收（依赖 user 登录；后台页面横栏还依赖 user.query→cart）
 
-- 用 `admin/123456` 登录后：`/admin/good/list` 正常；`/admin/good/add` 成功返回 `id`；新商品出现在 `/admin/good/list` 与 `/good/list`。
-- 普通用户登录后调 `/admin/good/list` → 403。
+运行 `scripts/check.py good-admin`：
+
+- 管理员登录后 `/admin/good/list`、`/admin/good/add` 正常；新商品出现在后台和前台列表；普通用户访问后台接口 → 403。
 - 浏览器（管理员）：`/admin/good.html` 表格按上架时间降序；点“上架新商品”进 `/admin/good_add.html`；填表上架成功回列表。
 - 后台页面横栏显示“优选商城后台”、登录名、列表链接、退出（依赖 user.query，第 4 步后补验）。
 - 新商品出现在 `/index.html` 宫格（依赖 cart 的前端实现）。

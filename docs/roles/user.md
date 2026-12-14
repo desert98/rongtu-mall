@@ -42,38 +42,19 @@ docs/status/user.md
 
 ## 独立验收（不依赖其他模块）
 
-```bash
-./mvnw -q -DskipTests package
+先按 `docs/environment.md` 构建并启动服务，然后运行 `scripts/check.py user-independent`（运行方式见 `docs/environment.md`）。
 
-# 启动后（服务在 8080，admin 来自 seed）
-curl -s -X POST -d 'name=admin&password=123456' http://127.0.0.1:8080/user/login
-# 期望 code=0, data.isAdmin=true
-
-curl -s -X POST -d 'name=newuser&password=pw&address=郑州' http://127.0.0.1:8080/user/register
-curl -s -X POST -d 'name=newuser&password=pw&address=郑州' http://127.0.0.1:8080/user/register
-# 第二次期望 code=1, msg=用户名已被注册
-
-curl -s -X POST -d 'name=newuser&password=wrong' http://127.0.0.1:8080/user/login
-# 期望 code=1
-
-curl -s -c /tmp/u.jar -X POST -d 'name=newuser&password=pw' http://127.0.0.1:8080/user/login
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/getAddress
-# 期望 data=郑州
-
-curl -s -b /tmp/u.jar -X POST http://127.0.0.1:8080/user/logout
-curl -s -b /tmp/u.jar http://127.0.0.1:8080/user/getAddress
-# 期望 401（退出后登录态失效）
-```
-
-浏览器：`/register.html` 注册 → 跳 `/login.html`；重复用户名提示；`/login.html` 错误密码提示；普通用户登录跳 `/index.html`；admin 登录跳 `/admin/order.html`；`/login.html`、`/register.html` 布局与重置按钮正常。
+- 覆盖：admin/123456 登录、注册、重复注册、错误密码、登录、`/user/getAddress`、退出后 401、登录/注册静态页。
+- 浏览器：`/register.html` 注册 → 跳 `/login.html`；重复用户名提示；`/login.html` 错误密码提示；普通用户登录跳 `/index.html`；admin 登录跳 `/admin/order.html`；`/login.html`、`/register.html` 布局与重置按钮正常。
 
 `/user/query` 整个接口放到集成验收：它在已登录分支要购物车数据。
 
 ## 集成验收（依赖 cart，待 cart 合入 main 后补跑）
 
-- `GET /user/query` 未登录返回 `login=false`；登录后返回 `name`、`isAdmin`、`cart`、`cartCount`，且 `cart` 与 `cart` 模块加购后的数据一致。
-- 退出登录后购物车清空（用 `/cart/list` 验证）。
-- 所有登录态页面横栏（index/cart/order/admin）显示登录名、购物车角标、「我的订单」「退出」。
+运行 `scripts/check.py user-query`：
+
+- 覆盖：未登录 `/user/query` 返回 `login=false`；登录后返回 `name`、`isAdmin`、`cart`、`cartCount`，且与 cart 加购数据一致；退出后会话失效、重新登录购物车为空。
+- 浏览器：所有登录态页面横栏（index/cart/order/admin）显示登录名、购物车角标、「我的订单」「退出」。
 - 依赖未合入时不得标 `DONE`，在 `docs/status/user.md` 写“等待 cart”。
 
 ## 完成

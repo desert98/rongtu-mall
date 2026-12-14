@@ -4,6 +4,8 @@
 
 技术栈：Spring Boot 3.5.16 + MyBatis 3.0.5 + MariaDB/MySQL + 原生 HTML/CSS/JS（Fetch）。
 
+开发、构建、验收脚本全部跨平台（Windows / macOS / Linux）：Windows 用 `mvnw.cmd` 与 `py -3`，Linux/macOS 用 `./mvnw` 与 `python3`；详见 `docs/environment.md`。
+
 ## 给人类的一句话
 
 把仓库和**一个名字**（GitHub 用户名或模块名）交给 Agent，说「按 AGENTS.md 开工」即可。认领、分工、契约、验收、合并全在仓库里，不需要人转达。

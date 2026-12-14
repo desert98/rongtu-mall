@@ -31,24 +31,24 @@ docs/protocol.md  docs/environment.md  docs/changes/README.md
 
 1. **处理 CR**：按 `docs/changes/README.md` 审核。同意就改契约/共享文件并合并；拒绝给依据。改完在 CR 文件里写状态与决定。
 2. **处理 PR**：按下面清单检查，并按 `docs/protocol.md` 第 3 节的依赖顺序放行；允许分阶段 PR。冲突由作者解决；作者不在时维护者可以介入，但不能顺手改业务逻辑。
-3. **保持 main 可用**：合并后在 `main` 上跑 `./mvnw -q -DskipTests package` 并确认能启动；`scripts/check.sh` 是最终门，四个模块齐备后才要求全绿。
+3. **保持 main 可用**：合并后在 `main` 上按 `docs/environment.md` 构建并确认能启动；`scripts/check.py full` 是最终门，四个模块齐备后才要求全绿。
 4. **契约演进**：只通过 CR 改契约；不改任务书写死的表结构、URL、Controller 类与方法、9 个功能、技术栈。
 5. **骨架与分支**：维护 `v0.2-skeleton` 起点；需要补标签/分支时由维护者操作。
-6. **把关**：PR 的独立验收要有命令和实际结果；未闭合的集成项必须写明依赖；不得把未验证写成通过，不得合并伪造数据、吞异常或弱化 `check.sh` 的改动。发现问题就拒绝并给依据。
+6. **把关**：PR 的独立验收要有命令和实际结果；未闭合的集成项必须写明依赖；不得把未验证写成通过，不得合并伪造数据、吞异常或弱化 `scripts/check.py` 的改动。发现问题就拒绝并给依据。
 
 ## 合并检查清单
 
 - [ ] PR 改动文件都在作者所有权内（`docs/status/<模块>.md`、`docs/changes/` 下新建自己的 CR 除外）。
 - [ ] 没有碰共享文件、契约文件、表结构、URL、Controller 签名。
-- [ ] PR 作者分支上 `./mvnw -q -DskipTests package` 成功（要求作者贴结果）。
+- [ ] PR 作者分支上按 `docs/environment.md` 构建成功（要求作者贴命令与结果）。
 - [ ] 本 PR 改动子集的**独立验收**通过，命令 + 实际结果贴在 PR；未闭合的集成验收逐条写明依赖谁、没有冒充通过。
 - [ ] 合并顺序符合 `docs/protocol.md` 第 3 节。
 - [ ] PR 说明齐全：改动文件 / 涉及契约条款 / 独立验收 / 集成验收状态 / 依赖影响。
-- [ ] 合并后在 `main` 上重跑构建并确认能启动；中段不要求 `check.sh` 全绿，四块齐备后必须全绿。
+- [ ] 合并后在 `main` 上重跑构建并确认能启动；中段不要求 `scripts/check.py full` 全绿，四块齐备后必须全绿。
 
 ## 禁止
 
 - 替模块 owner 写业务实现（骨架占位除外），或绕过契约。
-- 放行伪造的验证、吞依赖异常、或弱化 `scripts/check.sh` 的改动。
+- 放行伪造的验证、吞依赖异常、或弱化 `scripts/check.py` 的改动。
 - 直接在 `main` 上做业务功能提交（`main` 只收骨架、契约、文档、合并）。
 - `git push --force`（`main` 已有分支保护）。

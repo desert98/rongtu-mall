@@ -4,7 +4,7 @@
 
 ## 1. 开始
 
-```bash
+```text
 git clone https://github.com/desert98/youxuan-mall.git
 cd youxuan-mall
 git fetch origin
@@ -17,11 +17,11 @@ git merge origin/main
 ## 2. 开发循环
 
 1. 读自己的 `docs/roles/<模块>.md` 和它列出的契约。
-2. 实现 → `./mvnw -q -DskipTests package` → 启动 → 用 curl 或页面自测。
+2. 实现 → 按 `docs/environment.md` 构建、启动 → 用 `scripts/check.py` 的对应套件或页面自测。
 3. 更新 `docs/status/<模块>.md`（状态、已完成、阻塞、验证记录）。
 4. `git add` 自己改的文件 → 提交 → push。
 
-```bash
+```text
 git add <文件...>
 git commit -m "feat(cart): /cart/add 累加数量并返回 cartCount"
 git push -u origin feat/cart
@@ -44,7 +44,7 @@ git push -u origin feat/cart
 | cart 的 `CartService` | user 的 `/user/query`、order | 横栏购物车数据、下单/清空拿不到 |
 | user 的 `/user/query` | 所有登录态页面横栏（含后台） | `header.js` 不渲染、没角标 |
 | user 的 `UserMapper` | order 后台列表 | 购买人登录名拿不到 |
-| `scripts/check.sh` | 四个模块都在 main | 全绿是最终验收 |
+| `scripts/check.py full` | 四个模块都在 main | 全绿是最终验收 |
 
 ### 3.2 放行顺序
 
@@ -55,12 +55,12 @@ main 按下面的顺序放行：
 3. `feat/cart`：`CartService` + `/cart/*`（依赖 user 登录 + good）。
 4. `feat/user`：补 `/user/query` 的已登录分支（返回购物车数据），所有登录态页面横栏可用。
 5. `feat/order`：`/order/*` 与 `/admin/order/*`（依赖前三块）。
-6. 页面联调，`bash scripts/check.sh` 全绿。
+6. 页面联调，`scripts/check.py full` 全绿。
 
 - 一个模块可以分多次 PR 合入；PR 只对本次改动的子集负责，**不要求整块模块验收通过才合**。
 - 不要等齐才动手：按冻结接口并行写；轮到自己的顺序再跑集成验收。
 - 顺序不能倒（cart 不能先于 user 登录和 good，order 不能先于 cart/user/good）；与依赖无关的顺序争议由维护者裁决。
-- `main` 每次合并后必须能构建、能启动；**不要求** `check.sh` 全绿（最终才要求）。
+- `main` 每次合并后必须能构建、能启动；**不要求** `scripts/check.py full` 全绿（最终才要求）。
 - 禁止为了让中间状态“通过”而伪造数据、吞掉依赖异常、改契约或共享文件。
 
 ### 3.3 验收分两层
@@ -77,17 +77,18 @@ main 按下面的顺序放行：
 - 依赖到位后，owner 在 main 上补跑集成验收并记录；两栏全过才能把状态改为 `DONE`。
 - 状态只用：`TODO` / `PARTIAL` / `BLOCKED` / `DONE`。
 
-### 3.4 `scripts/check.sh` 的定位
+### 3.4 `scripts/check.py` 的定位
 
-- 只作最终验收门：四个模块都在 main 后必须全绿。
-- 不作为中间 PR 的合并门；中间 PR 用角色文件的独立验收和本模块的 curl/页面子集。
-- 不要通过修改/弱化 `check.sh` 来“通过”验收；要改它走 CR 由维护者决定。
+- 只作最终验收门：四个模块都在 main 后用 `scripts/check.py full`，必须全绿。
+- 不作为中间 PR 的合并门；中间 PR 用角色文件的独立验收套件和本模块的页面子集。
+- 套件清单与跨系统运行命令见 `docs/environment.md`。
+- 不要通过修改/弱化 `scripts/check.py` 来“通过”验收；要改它走 CR 由维护者决定。
 
 ## 4. PR 与合并
 
 每个增量完成即可开 PR（可按第 3 节分阶段开）：
 
-```bash
+```text
 gh pr create --base main --head feat/cart --fill
 ```
 
@@ -104,7 +105,7 @@ PR 正文至少写：
 合并条件（main 维护者 Agent 检查）：
 
 - 改动文件全部属于该模块（或 `docs/status/`、`docs/changes/` 下自己新建的文件）。
-- `./mvnw -q -DskipTests package` 通过。
+- 按 `docs/environment.md` 构建并通过（Windows 用 `mvnw.cmd`，Linux/macOS 用 `./mvnw`）。
 - 本 PR 改动子集的**独立验收**全部通过，命令与结果贴在 PR。
 - 未闭合的**集成验收**已逐条写明依赖谁；没有把未验证写成通过。
 - 没有契约冲突、没有未解决冲突、没有偷偷改共享文件。
@@ -114,7 +115,7 @@ PR 正文至少写：
 
 默认合并方式：merge commit。PR 作者解决冲突（`git merge origin/main` 到自己的分支，需要的话再提交），不要把冲突留给维护者。
 
-合并后维护者在 `main` 上重跑 `./mvnw -q -DskipTests package` 并确认能启动；不要求 `check.sh` 全绿。
+合并后维护者在 `main` 上按 `docs/environment.md` 重跑构建并确认能启动；不要求 `scripts/check.py full` 全绿。
 
 ## 5. 契约变更（CR）
 
@@ -142,8 +143,8 @@ PR 正文至少写：
 
 ## 8. 完成定义
 
-- **模块 DONE**：角色的独立验收 + 集成验收全过（依赖已合并，在 main 上验证），`docs/status/<模块>.md` 改为 `DONE` 并附验证记录，PR 已合并。不要求 `check.sh` 全绿（可能还有别的模块没合）。
-- **全局 DONE**：`docs/goal.md` 全部满足，`main` 上 `bash scripts/check.sh` 全绿，四个 status 都是 `DONE`，代码里不再有 501 占位。
+- **模块 DONE**：角色的独立验收 + 集成验收全过（依赖已合并，在 main 上验证），`docs/status/<模块>.md` 改为 `DONE` 并附验证记录，PR 已合并。不要求 `scripts/check.py full` 全绿（可能还有别的模块没合）。
+- **全局 DONE**：`docs/goal.md` 全部满足，`main` 上 `scripts/check.py full` 全绿，四个 status 都是 `DONE`，代码里不再有 501 占位。
 - 全局目标见 `docs/goal.md`。
 
 ## 9. 沟通方式
