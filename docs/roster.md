@@ -11,6 +11,6 @@
 
 ## 附注
 
-- `desert98` 同时是总设计 / `main` 维护者：共享文件、骨架、合并由他（的 Agent）负责。模块层面他仍是 `feat/order` 的 owner。
+- `desert98` 同时是总设计 / `main` 维护者：共享文件、骨架、合并由他（的 Agent）负责，职责见 `docs/roles/maintainer.md`。模块层面他仍是 `feat/order` 的 owner。
 - 分支 `feat/user`、`feat/good`、`feat/cart`、`feat/order` 已创建，都指向 `v0.2-skeleton`。
 - 名字对不上时按 `AGENTS.md` 的“认领身份”处理，不要自己选一个模块。

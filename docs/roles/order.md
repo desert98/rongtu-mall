@@ -3,6 +3,7 @@
 - 认领名：`desert98` / `订单` / `order` / `feat/order`
 - 分支：`feat/order`
 - 必读：`docs/contract/01_database.md` 的 orders / orders_goods；`docs/contract/02_api.md` 的通用约定与接口 10、11、12、13；`docs/contract/03_session_auth.md`；`docs/contract/04_pages_ui.md` 的订单列表页、管理员订单列表页。
+- 附加身份：`desert98` 的 Agent 同时是 `main` 维护者，合并、CR、共享文件按 `docs/roles/maintainer.md` 执行（当前文档不重复）。
 
 ## 所有权（只能改这些文件）
 
