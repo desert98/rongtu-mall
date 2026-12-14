@@ -35,6 +35,7 @@ python scripts/whoami.py <名字>        # Windows: py -3 scripts/whoami.py <名
 - **只改**角色文件“所有权”里列出的文件。`docs/changes/` 和 `docs/blocks/` 下只能新建自己的文件。
 - 不改 4 张表结构；不改 URL、Controller 类名与方法名；不做任务书之外的功能。
 - 数据库固定 MySQL 8.0（MySQL Connector/J）；不得换成 MariaDB 驱动、连接串或其它数据库。
+- 商品目录与图片素材以当前 `db/seed.sql` 为准（12 个宠物用品）。如果工作区仍出现耳机、键盘、鼠标、保温杯等旧数码商品名，先 `git merge origin/main`，不要继续写示例或生成图片。
 - 店铺只卖宠物用品：商品名称、示例、占位图/照片素材都用宠物用品，不引入电子产品、文具、家居百货等品类。
 - 不引入 `docs/environment.md`「版本红线」之外的依赖。
 - 分层：controller 只收请求/发响应，service 写业务与事务，mapper 只写 SQL。
