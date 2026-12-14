@@ -1,0 +1,26 @@
+target/
+HELP.md
+
+### IDE ###
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.springBeans
+.apt_generated
+.nb-gradle/
+build/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### 本地私有 ###
+*.log
+application-local.yml
+.mvn/wrapper/maven-wrapper.jar
