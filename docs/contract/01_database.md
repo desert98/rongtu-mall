@@ -4,6 +4,7 @@
 
 ## 约定
 
+- 数据库固定 **MySQL 8.0**（驱动 `com.mysql.cj.jdbc.Driver`，默认连接串 `jdbc:mysql://127.0.0.1:3306/mall`）；不要换成 MariaDB。
 - 库名 `mall`，字符集 utf8mb4。
 - 只有 4 张表；不加表、不加列、不改列名、不改类型、不改主键/外键；不手工加索引。
 - 类型按任务书：整型→`INT`，字符串→`VARCHAR`，浮点型→`DOUBLE`，日期时间→`DATETIME`，布尔→`BOOLEAN`，自增主键→`AUTO_INCREMENT`。

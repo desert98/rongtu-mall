@@ -9,6 +9,7 @@
 - 表固定 4 张：`users`、`goods`、`orders`、`orders_goods`，字段与类型见 `docs/contract/01_database.md`。
 - 功能固定 9 个（下方清单），URL、Controller 类名与方法名固定；**多做不加分，少做扣分**。
 - Spring Boot + MyBatis；controller 层固定，service / mapper 可自定义。
+- 数据库固定 MySQL 8.0（MySQL Connector/J），不使用 MariaDB；库名、账号、端口见 `docs/environment.md`。
 - 前后端分离，原生 HTML + CSS + JS，AJAX/Fetch；不用 JSP、Thymeleaf、前端框架。
 - 每个请求的处理链：页面 → controller → service → mapper → 数据库 → JSON → 页面刷新。
 

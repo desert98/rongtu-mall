@@ -1,6 +1,6 @@
 -- 绒途商城（宠物用品商城）演示数据：管理员 admin / 123456 + 12 个宠物用品
 -- 先执行 db/schema.sql，再执行本文件。
--- 用法：mariadb -h127.0.0.1 -umall -pmall123456 mall < db/seed.sql
+-- 用法：mysql -h127.0.0.1 -umall -pmall123456 mall < db/seed.sql
 
 USE mall;
 
