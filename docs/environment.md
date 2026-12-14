@@ -3,7 +3,7 @@
 所有开发、构建、运行、验收工具都不绑操作系统：
 
 - 构建/运行用仓库自带的 Maven Wrapper：Linux/macOS 用 `./mvnw`，Windows 用 `mvnw.cmd`，不需要全局安装 Maven。
-- 数据库访问由 JDBC 驱动完成，连接串是 `jdbc:mariadb://127.0.0.1:3306/mall`，与 OS 无关。
+- 数据库固定使用 **MySQL 8.0**，JDBC 驱动为 MySQL Connector/J，默认连接串是 `jdbc:mysql://127.0.0.1:3306/mall`，与 OS 无关。
 - 验收脚本是 `scripts/check.py`，只用 Python 3 标准库；**不依赖 bash、curl、`/tmp` 或系统路径**。
 - 文本文件统一 UTF-8、LF 换行（`.gitattributes` 已处理），Windows 不需要 Git Bash 或 WSL。
 
@@ -13,14 +13,14 @@
 |---|---|---|
 | JDK（要带 `javac`，不是 JRE） | 17–25 | 构建和运行，Windows 装 21 或 25 都可以 |
 | Python | 3.8+ | 只给 `scripts/check.py` 用；标准库，不需要 pip 装包 |
-| 数据库 | MariaDB ≥10.6 或 MySQL ≥8.0 | 任选其一 |
+| 数据库 | MySQL 8.0 | **固定 MySQL 8.0**，不使用 MariaDB |
 | Git | ≥2.30 | — |
 | 浏览器 | 现代 Chromium / Firefox | 页面联调 |
 | 网络 | 首次构建访问 Maven Central | 已下载过依赖后可离线构建 |
 
 不需要：Node.js、Docker、Redis、独立 Tomcat、全局 Maven、bash、curl。
 
-参考机：Fedora 44 / OpenJDK 25 / MariaDB 11.8（**已验证**）。Windows 只要满足上表即可，不需要把这套 Linux 工具链搬过去。
+参考机：Fedora 44 / OpenJDK 25（JDK 与构建自检通过）。数据库按上表固定 MySQL 8.0，不再用 MariaDB 做验收；Windows 只要满足上表即可，不需要把这套 Linux 工具链搬过去。
 
 ## 自检
 
@@ -31,8 +31,8 @@ git --version
 java -version
 javac -version
 ./mvnw -v
-mariadb --version || mysql --version
-mariadb -h127.0.0.1 -P3306 -umall -pmall123456 -e "select version()"   # 建库建账号之后才有输出
+mysql --version
+mysql -h127.0.0.1 -P3306 -umall -pmall123456 -e "select version()"   # 建库建账号之后才有输出
 python3 -c "import urllib.request; print(urllib.request.urlopen('https://repo.maven.apache.org/maven2/', timeout=15).status)"
 ```
 
@@ -43,8 +43,8 @@ git --version
 java -version
 javac -version
 mvnw.cmd -v
-mariadb --version
-mariadb -h127.0.0.1 -P3306 -umall -pmall123456 -e "select version()"
+mysql --version
+mysql -h127.0.0.1 -P3306 -umall -pmall123456 -e "select version()"
 py -3 -c "import urllib.request; print(urllib.request.urlopen('https://repo.maven.apache.org/maven2/', timeout=15).status)"
 ```
 
@@ -55,7 +55,7 @@ py -3 -c "import urllib.request; print(urllib.request.urlopen('https://repo.mave
 - 数据库那条能返回版本号。
 - 最后一条返回 `200`。
 
-Windows 下如果 `mariadb`/`mysql` 不是可识别命令：安装目录的 `bin` 目录可能没进 PATH，用完整路径调用，或把该目录加入 PATH。`py -3` 不可用时用 `python`。
+Windows 下如果 `mysql` 不是可识别命令：安装目录的 `bin` 目录可能没进 PATH，用完整路径调用，或把该目录加入 PATH。`py -3` 不可用时用 `python`。
 
 ## 缺了怎么补
 
@@ -84,11 +84,11 @@ Windows 下如果 `mariadb`/`mysql` 不是可识别命令：安装目录的 `bin
 
 **数据库**
 
-- Windows：`winget install -e --id MariaDB.Server`（或从 mariadb.org 下载 MSI）；也可用 MySQL 8 的 MySQL Installer，或 `winget install -e --id Oracle.MySQL`。安装时记住 root 密码。
-  - 安装器通常会注册并启动服务；没启动时在 PowerShell 里 `Get-Service *maria*` / `Get-Service *mysql*` 找到服务名后 `Start-Service <服务名>`。
-- Fedora：`sudo dnf install -y mariadb-server`，然后 `sudo systemctl enable --now mariadb`
-- Ubuntu / Debian：`sudo apt install -y mysql-server`，然后 `sudo systemctl enable --now mysql`
-- macOS：`brew install mariadb`，然后 `brew services start mariadb`
+- Windows：从 dev.mysql.com 下载 MySQL Installer，安装 **MySQL Server 8.0**（安装时记住 root 密码）；也可用 `winget install -e --id Oracle.MySQL`，但安装后必须确认 `mysql --version` 是 8.0.x。
+  - 安装器通常会注册并启动服务；没启动时在 PowerShell 里 `Get-Service *mysql*` 找到服务名（8.0 通常是 `MySQL80`）后 `Start-Service <服务名>`。
+- Fedora：优先按 MySQL 官方仓库安装 MySQL 8.0 Community Server，然后 `sudo systemctl enable --now mysqld`；如果发行版自带仓库不是 8.0，用 Docker 镜像 `mysql:8.0` 即可。
+- Ubuntu / Debian：`sudo apt install -y mysql-server`，然后 `sudo systemctl enable --now mysql`（Ubuntu 24.04 的 mysql-server 是 8.0.x）。
+- macOS：`brew install mysql@8.0`，然后 `brew services start mysql@8.0`；如果 `mysql` 不在 PATH，按 brew 提示 link 或使用其 bin 绝对路径。
 
 ## 建库、建表、启动
 
@@ -97,18 +97,15 @@ Windows 下如果 `mariadb`/`mysql` 不是可识别命令：安装目录的 `bin
 **1. 创建库和账号（root 执行一次）**
 
 ```bash
-# Linux Fedora
-sudo mariadb --default-character-set=utf8mb4 -e "source db/create_database.sql"
-# Linux Ubuntu / Debian
+# Linux（root 走本地认证时）
 sudo mysql --default-character-set=utf8mb4 -e "source db/create_database.sql"
-# macOS（root 无密码时；有密码则加 -p）
-mariadb -u root --default-character-set=utf8mb4 -e "source db/create_database.sql"
+# Linux / macOS（root 用密码时；无密码就去掉 -p）
+mysql -u root -p --default-character-set=utf8mb4 -e "source db/create_database.sql"
 ```
 
 ```bat
 :: Windows（PowerShell 或 cmd）
-mariadb -u root -p --default-character-set=utf8mb4 -e "source db/create_database.sql"
-:: 或 mysql -u root -p --default-character-set=utf8mb4 -e "source db/create_database.sql"
+mysql -u root -p --default-character-set=utf8mb4 -e "source db/create_database.sql"
 ```
 
 这条命令只创建 `mall` 库和本地账号 `mall` / `mall123456`；脚本在 `db/create_database.sql`。
@@ -116,11 +113,11 @@ mariadb -u root -p --default-character-set=utf8mb4 -e "source db/create_database
 **2. 建表 + 演示数据（用 mall 账号）**
 
 ```bash
-mariadb -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "source db/schema.sql"
-mariadb -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "source db/seed.sql"
+mysql -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "source db/schema.sql"
+mysql -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "source db/seed.sql"
 ```
 
-Windows 把 `mariadb` 换成 `mysql` 也可以。`source` 相对当前目录读取 SQL；在仓库根目录执行。schema 会重建 4 张表，seed 会插入 admin 与 12 个宠物用品。
+Windows 使用同样的 `mysql` 命令。`source` 相对当前目录读取 SQL；在仓库根目录执行。schema 会重建 4 张表，seed 会插入 admin 与 12 个宠物用品。
 
 **3. 构建、启动**
 
@@ -185,7 +182,7 @@ py -3 scripts/check.py user-independent
 ## 版本红线
 
 - Spring Boot 固定 3.5.16，Java 编译级别 17，运行 JDK 17–25。
-- MyBatis Boot Starter 3.0.5；JDBC 驱动 MariaDB Connector/J（兼容 MariaDB 与 MySQL），默认连接串 `jdbc:mariadb://127.0.0.1:3306/mall`。
+- MyBatis Boot Starter 3.0.5；JDBC 驱动 MySQL Connector/J 9.7.0，默认连接串 `jdbc:mysql://127.0.0.1:3306/mall`；数据库固定 MySQL 8.0，不使用 MariaDB。
 - 不用 Lombok、Spring Security、模板引擎、前端框架、JPA/Hibernate、Redis。
 - 库名 `mall`，账号 `mall` / `mall123456`，端口 3306；数据库演示管理员 `admin` / `123456`（来自 seed）。
 - 不接受 AI 建议升级到 Spring Boot 4.x 或降到 2.7。
@@ -195,5 +192,5 @@ py -3 scripts/check.py user-independent
 把本文件整段发给 Agent，要求它逐条执行、记录实际输出、缺项按上面补齐、补完重跑。把结论贴到 `docs/status/<模块>.md` 第一行：
 
 ```
-环境：JDK 21 ✓ / Maven 3.10.2 ✓ / MariaDB 11.8 ✓ / Python 3 ✓ / Maven Central 200 ✓
+环境：JDK 21 ✓ / Maven 3.10.2 ✓ / MySQL 8.0 ✓ / Python 3 ✓ / Maven Central 200 ✓
 ```
