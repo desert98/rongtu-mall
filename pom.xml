@@ -15,7 +15,7 @@
     <artifactId>rongtu-mall</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>rongtu-mall</name>
-    <description>Java 开发实践课程设计：绒途商城</description>
+    <description>Java 开发实践课程设计：绒途宠物用品商城</description>
 
     <properties>
         <java.version>17</java.version>

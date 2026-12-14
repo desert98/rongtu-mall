@@ -120,7 +120,7 @@ mariadb -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "sour
 mariadb -h127.0.0.1 -umall -pmall123456 --default-character-set=utf8mb4 -e "source db/seed.sql"
 ```
 
-Windows 把 `mariadb` 换成 `mysql` 也可以。`source` 相对当前目录读取 SQL；在仓库根目录执行。schema 会重建 4 张表，seed 会插入 admin 与 12 个商品。
+Windows 把 `mariadb` 换成 `mysql` 也可以。`source` 相对当前目录读取 SQL；在仓库根目录执行。schema 会重建 4 张表，seed 会插入 admin 与 12 个宠物用品。
 
 **3. 构建、启动**
 

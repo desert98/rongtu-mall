@@ -2,6 +2,8 @@
 
 华北水利水电大学 · 信息工程学院 · 2026–2027 学年 第 1 学期
 
+**项目定位**：绒途商城是一家**只卖宠物用品**的垂直商城（猫狗主粮、零食、猫砂、窝具、牵引、玩具、护理等），不是百货商城。商品数据、示例与图片素材都围绕宠物用品。
+
 技术栈：Spring Boot 3.5.16 + MyBatis 3.0.5 + MariaDB/MySQL + 原生 HTML/CSS/JS（Fetch）。
 
 开发、构建、验收脚本全部跨平台（Windows / macOS / Linux）：Windows 用 `mvnw.cmd` 与 `py -3`，Linux/macOS 用 `./mvnw` 与 `python3`；详见 `docs/environment.md`。
