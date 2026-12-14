@@ -7,8 +7,28 @@
   <link rel="stylesheet" href="/css/common.css">
 </head>
 <body>
-<main class="container narrow" id="page">
-  <!-- TODO(singen78): 注册表单（用户名、密码、收货地址、注册/重置按钮），契约见 docs/contract/04_pages_ui.md -->
+<main class="container narrow auth-shell" id="page">
+  <div class="auth-brand"><img src="/images/logo.png" alt="绒途商城"></div>
+  <form class="form auth-form" id="register-form">
+    <h1 class="page-title">注册</h1>
+    <div class="form-row">
+      <label for="name">用户名</label>
+      <input id="name" name="name" type="text" autocomplete="username">
+    </div>
+    <div class="form-row">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" autocomplete="new-password">
+    </div>
+    <div class="form-row">
+      <label for="address">收货地址</label>
+      <input id="address" name="address" type="text" autocomplete="street-address">
+    </div>
+    <p class="msg-error" id="msg" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">注册</button>
+      <button class="btn" type="reset">重置</button>
+    </div>
+  </form>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/register.js"></script>

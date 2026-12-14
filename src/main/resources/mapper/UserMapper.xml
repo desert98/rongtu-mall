@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mall.mapper.UserMapper">
-    <!-- TODO(singen78): 实现 findById / findByName / insert，见 docs/roles/user.md -->
+
+    <!-- 列名 Is_admin（大写 I）映射到 Java 属性 isAdmin，见 docs/contract/01_database.md -->
+    <resultMap id="UserMap" type="com.mall.entity.User">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="password" column="password"/>
+        <result property="address" column="address"/>
+        <result property="isAdmin" column="Is_admin"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, `name`, `password`, `address`, `Is_admin`
+    </sql>
+
+    <select id="findById" resultMap="UserMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM users
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByName" resultMap="UserMap">
+        SELECT
+        <include refid="Base_Column_List"/>
+        FROM users
+        WHERE `name` = #{name}
+        LIMIT 1
+    </select>
+
+    <!-- useGeneratedKeys 把自增主键回填到 user.id -->
+    <insert id="insert" parameterType="com.mall.entity.User"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO users (`name`, `password`, `address`, `Is_admin`)
+        VALUES (#{name}, #{password}, #{address}, #{isAdmin})
+    </insert>
+
 </mapper>
