@@ -24,3 +24,7 @@ Thumbs.db
 *.log
 application-local.yml
 .mvn/wrapper/maven-wrapper.jar
+
+### Python ###
+__pycache__/
+*.pyc
