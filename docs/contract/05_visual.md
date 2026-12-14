@@ -2,6 +2,8 @@
 
 这是 8 个页面的视觉唯一真源。页面实现前先读 `04_pages_ui.md`（页面骨架、接口与交互），再按本文件做视觉；实际效果对照[视觉参考页](../design/styleguide.html)。
 
+店铺定位：**只卖宠物用品**的商城。示例商品、订单、图片素材都使用宠物用品（见 `db/seed.sql`），不要用电子产品、文具、家居百货等非宠物商品做示例。
+
 ## 1. 方向
 
 暖白、纸感、克制、清晰：暖灰纸底 + 白色卡片 + 一点砖红强调色，线条细、留白足、信息层级靠字号和间距而不是堆装饰。
@@ -118,11 +120,11 @@
 ```html
 <div class="grid">
   <article class="product-card">
-    <img src="/images/g01.jpg" alt="无线蓝牙耳机">
+    <img src="/images/g01.jpg" alt="无谷全价猫粮 2.5kg">
     <div class="product-body">
-      <h3 class="product-name">无线蓝牙耳机</h3>
+      <h3 class="product-name">无谷全价猫粮 2.5kg</h3>
       <div class="product-price-row">
-        <span class="price">¥199.00</span>
+        <span class="price">¥129.00</span>
       </div>
       <button class="btn btn-soft btn-block" type="button">加入购物车</button>
     </div>
@@ -148,8 +150,8 @@
 ```html
 <td>
   <div class="order-lines">
-    <span class="order-line"><strong>无线蓝牙耳机</strong> ¥199.00 × 2</span>
-    <span class="order-line"><strong>机械键盘</strong> ¥329.00 × 1</span>
+    <span class="order-line"><strong>无谷全价猫粮 2.5kg</strong> ¥129.00 × 2</span>
+    <span class="order-line"><strong>全价幼犬粮 2kg</strong> ¥149.00 × 1</span>
   </div>
 </td>
 ```
@@ -179,7 +181,7 @@
 `api.js` 提供两个全局函数，所有页面必须使用：
 
 ```js
-formatPrice(199);            // "¥199.00"
+formatPrice(129);            // "¥129.00"
 formatDateTime("2026-12-17T10:00:00");  // "2026-12-17 10:00"
 ```
 

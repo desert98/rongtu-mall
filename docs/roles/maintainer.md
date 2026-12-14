@@ -42,6 +42,7 @@ docs/design/*
 - [ ] PR 改动文件都在作者所有权内（`docs/status/<模块>.md`、`docs/changes/` 下新建自己的 CR 除外）。
 - [ ] 没有碰共享文件、契约文件、表结构、URL、Controller 签名。
 - [ ] 涉及页面时，视觉符合 `docs/contract/05_visual.md`（公共类与变量、页面标题、按钮/表单/表格/订单卡片/空状态）。
+- [ ] 涉及商品、seed、示例或图片素材时，内容是宠物用品（见 `db/seed.sql`），没有引入百货品类。
 - [ ] PR 作者分支上按 `docs/environment.md` 构建成功（要求作者贴命令与结果）。
 - [ ] 本 PR 改动子集的**独立验收**通过，命令 + 实际结果贴在 PR；未闭合的集成验收逐条写明依赖谁、没有冒充通过。
 - [ ] 合并顺序符合 `docs/protocol.md` 第 3 节。

@@ -137,9 +137,9 @@
 
 ## 图片
 
-- 商品图片放在 `src/main/resources/static/images/`，文件名 `g01.jpg` … `g12.jpg`，seed 里的 `picture_url` 为 `/images/g01.jpg` … `/images/g12.jpg`。
+- 商品图片放在 `src/main/resources/static/images/`，文件名 `g01.jpg` … `g12.jpg`，seed 里的 `picture_url` 为 `/images/g01.jpg` … `/images/g12.jpg`。图片内容必须是种子里的宠物用品（或替换后的真实宠物用品照片），不要用百货商品图。
 - 页面用 `<img src="${pictureUrl}" alt="${name}">` 直接引用，CSS 统一裁切为方图。
-- 当前仓库里的 12 张是占位图，由 `feat/good` 替换为真实商品照片，**文件名保持不变**。
+- 当前仓库里的 12 张是宠物主题占位图，由 `feat/good` 替换为真实宠物用品照片，**文件名保持不变**。
 
 ## 其他
 

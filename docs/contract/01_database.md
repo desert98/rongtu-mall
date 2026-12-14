@@ -75,6 +75,6 @@
 ## 演示数据（`db/seed.sql`）
 
 - 管理员：`admin` / `123456`，地址非空，`Is_admin = TRUE`。
-- 12 个商品，id 1–12，图片路径 `/images/g01.jpg` … `/images/g12.jpg`，`release_time` 按 id 递增。
-- 图片文件由 `feat/good` 负责放入 `src/main/resources/static/images/`，文件名必须与 seed 的 URL 一致（当前是占位图）。
+- 12 个宠物用品，id 1–12（无谷全价猫粮、全价幼犬粮、豆腐猫砂、膨润土猫砂、宠物航空箱、四季宠物窝、静音宠物饮水机、瓦楞纸猫抓板、耐咬磨牙玩具、宠物针梳、反光牵引绳套装、冻干鸡胸肉零食），图片路径 `/images/g01.jpg` … `/images/g12.jpg`，`release_time` 按 id 递增。
+- 图片文件由 `feat/good` 负责放入 `src/main/resources/static/images/`，文件名必须与 seed 的 URL 一致（当前是占位图）；图片内容必须是宠物用品，不要用电子产品、文具或家居百货图。
 - 普通用户不预置，由注册流程产生。

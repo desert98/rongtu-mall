@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""绒途商城跨平台验收脚本。
+"""绒途宠物用品商城跨平台验收脚本。
 
 只依赖 Python 3 标准库（3.8+），不使用 bash、curl、/tmp 或操作系统专用路径。
 Linux / macOS:  python3 scripts/check.py [suite]
@@ -542,13 +542,13 @@ SUITES = {
 
 
 def main():
-    parser = argparse.ArgumentParser(description="绒途商城跨平台验收脚本")
+    parser = argparse.ArgumentParser(description="绒途宠物用品商城跨平台验收脚本")
     parser.add_argument("suite", nargs="?", default="full", choices=list(SUITES))
     parser.add_argument("--base", default=os.environ.get("BASE", "http://127.0.0.1:8080"))
     args = parser.parse_args()
     base = args.base.rstrip("/")
 
-    print("== 绒途商城验收：%s（suite=%s）" % (base, args.suite))
+    print("== 绒途宠物用品商城验收：%s（suite=%s）" % (base, args.suite))
     SUITES[args.suite](base)
     print("\n== 结果：PASS=%d FAIL=%d" % (PASS, FAIL))
     return 0 if FAIL == 0 else 1

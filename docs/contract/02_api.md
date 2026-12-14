@@ -12,19 +12,21 @@
 
 ## 对象形状
 
+示例数据取自 `db/seed.sql` 的宠物用品；本商城只卖宠物用品，示例不要换成百货商品。
+
 **Good**
 
 ```json
-{"id":1,"name":"无线蓝牙耳机","price":199.0,"pictureUrl":"/images/g01.jpg","releaseTime":"2026-12-01T09:00:00"}
+{"id":1,"name":"无谷全价猫粮 2.5kg","price":129.0,"pictureUrl":"/images/g01.jpg","releaseTime":"2026-12-01T09:00:00"}
 ```
 
 **CartItem**
 
 ```json
-{"goodId":1,"name":"无线蓝牙耳机","price":199.0,"pictureUrl":"/images/g01.jpg","quantity":2,"lineTotal":398.0}
+{"goodId":1,"name":"无谷全价猫粮 2.5kg","price":129.0,"pictureUrl":"/images/g01.jpg","quantity":2,"lineTotal":258.0}
 ```
 
-**CartSummary**：`{"items":[CartItem...],"totalPrice":398.0,"cartCount":2}`。
+**CartSummary**：`{"items":[CartItem...],"totalPrice":258.0,"cartCount":2}`。
 `cartCount` = 所有商品 `quantity` 之和（件数，不是种类数）；`totalPrice` = 所有 `lineTotal` 之和。
 
 **OrderItemVO**：`goodId, name, price, pictureUrl, quantity, lineTotal`，`price` 取 goods 当前单价。
@@ -32,7 +34,7 @@
 **OrderVO**
 
 ```json
-{"id":5,"userId":2,"userName":"alice","orderTime":"2026-12-17T10:00:00","totalAmount":398.0,
+{"id":5,"userId":2,"userName":"alice","orderTime":"2026-12-17T10:00:00","totalAmount":258.0,
  "status":false,"address":"河南省郑州市","items":[OrderItemVO...]}
 ```
 

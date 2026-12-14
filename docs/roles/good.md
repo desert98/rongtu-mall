@@ -3,6 +3,7 @@
 - 认领名：`zhengyv` / `商品` / `good` / `feat/good`
 - 分支：`feat/good`
 - 必读：`docs/contract/02_api.md` 的通用约定与接口 2、14、15；`docs/contract/01_database.md` 的 goods 表；`docs/contract/04_pages_ui.md` 的管理员上架商品列表页、上架商品页；`docs/contract/05_visual.md`（视觉与标题，对照 `docs/design/styleguide.html`）；`docs/contract/03_session_auth.md` 的管理员权限部分。
+- 店铺定位：只卖宠物用品。`db/seed.sql` 的 12 个宠物用品（猫粮、狗粮、猫砂、航空箱、宠物窝、饮水机、猫抓板、玩具、针梳、牵引绳、零食）就是商品目录；图片素材与新商品示例也必须围绕宠物用品，不要做成百货商城。
 
 ## 所有权（只能改这些文件）
 
@@ -35,7 +36,7 @@ docs/status/good.md
    - `admin/good.html` + `admin-good.js`：管理员横栏（`header.js` 注入）、商品表格（名称、单价、图片、上架时间，后端已按上架时间降序）、`上架新商品` 按钮 → `/admin/good_add.html`。
    - `admin/good_add.html` + `admin-good-add.js`：管理员横栏、输入商品名称/单价/图片URL、`上架` 与 `重置` 按钮；成功回 `/admin/good.html`。
    - 按 `04_pages_ui.md` 的骨架和布局、`05_visual.md` 的视觉实现，用 `api.js`。
-5. **图片素材**：仓库里已有 `g01.jpg`…`g12.jpg` 占位图。把它们换成真实商品照片（可用手机拍），**文件名不变**、覆盖同一路径；`seed.sql` 中的 URL 不需要改。图片统一为方图（页面会裁切），单张尽量小于 500 KB。
+5. **图片素材**：仓库里已有 `g01.jpg`…`g12.jpg` 占位图。把它们换成真实**宠物用品**照片（猫粮、狗粮、猫砂、航空箱、宠物窝、饮水机、玩具、牵引绳等，可用手机拍），**文件名不变**、覆盖同一路径；`seed.sql` 中的 URL 不需要改。不要用电子产品、文具、家居百货的图片。图片统一为方图（页面会裁切），单张尽量小于 500 KB。
 6. 更新 `docs/status/good.md`（状态、验证记录、阻塞）。
 
 ## 依赖
