@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/design/logo-on-white.png" alt="绒途 · 给毛孩子更好的生活" width="360"></p>
+
 # 绒途商城 · Java 开发实践课程设计
 
 华北水利水电大学 · 信息工程学院 · 2026–2027 学年 第 1 学期

@@ -56,8 +56,23 @@
     mount.innerHTML = '';
 
     const header = el('header', 'site-header');
-    const brand = link(isAdminPage ? '/admin/order.html' : '/index.html', isAdminPage ? '绒途商城后台' : '绒途商城');
+    const brand = link(isAdminPage ? '/admin/order.html' : '/index.html', '');
     brand.className = 'brand';
+    brand.setAttribute('aria-label', isAdminPage ? '绒途商城后台' : '绒途商城');
+
+    const brandLogo = document.createElement('img');
+    brandLogo.src = '/images/logo-header.png';
+    brandLogo.alt = '绒途商城';
+    brandLogo.width = 211;
+    brandLogo.height = 96;
+    brand.appendChild(brandLogo);
+
+    if (isAdminPage) {
+      const brandSuffix = el('span', 'brand-suffix', '后台');
+      brandSuffix.setAttribute('aria-hidden', 'true');
+      brand.appendChild(brandSuffix);
+    }
+
     header.appendChild(brand);
 
     const nav = el('nav', 'nav');
