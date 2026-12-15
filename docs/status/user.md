@@ -3,8 +3,8 @@
 环境：JDK 25.0.1 ✓ / Maven 3.10.2 ✓ / MySQL 8.0.45 ✓ / Python 3.14 ✓ / Maven Central ✓
 
 - owner：singen78
-- 状态：PARTIAL（独立验收全过；`/user/query` 已登录分支等待 cart 才能验）
-- 最近验证：2026-12-14 `scripts/check.py user-independent` + 浏览器交互 6 项，全过
+- 状态：DONE（独立验收 + main 集成验收全过）
+- 最近验证：2026-12-14 `scripts/check.py full`（MySQL 8.0.46）PASS=59 FAIL=0
 
 ## 已完成
 
@@ -12,11 +12,11 @@
 - `UserServiceImpl`：`authenticate`（登录名 + 明文密码比对，失败返回 null）；`register`（三参数为空抛 `BusinessException`，登录名重复抛「用户名已被注册」，插入 `isAdmin=false`）。
 - `UserController`：`query` / `login` / `register` / `logout`（含 `/admin/user/logout`）/ `getAddress`，方法名与路径未改。登录成功写 `LOGIN_USER` 并清空旧购物车；失败返回 `code=1` 且不写 Session。
 - `login.html` + `login.js`、`register.html` + `register.js`：按 04_pages_ui 布局与 05_visual 视觉实现（`.auth-shell` + `.auth-brand` + `.form.auth-form`），只用 `api.js`，无横栏。
-- `/user/query`：未登录分支返回 `login=false`；已登录分支调 `CartService.summary(session)` 返回 `name`/`isAdmin`/`cartCount`/`cart`，**尚未验证**（见下）。
+- `/user/query`：未登录分支返回 `login=false`；已登录分支调 `CartService.summary(session)` 返回 `name`/`isAdmin`/`cartCount`/`cart`，已通过 main 集成验收。
 
 ## 阻塞 / 依赖
 
-- 集成验收 `scripts/check.py user-query` 等待 **cart** 合入 main：`CartServiceImpl.summary` 目前仍是骨架占位，调用会抛 `UnsupportedOperationException`。cart 合入后补跑，通过才改 DONE。
+- 无（cart 已合入 main，`user-query` 与全量集成验收通过）。
 
 ## 验证记录
 
@@ -31,3 +31,4 @@
 | 2026-12-14 | `/register.html` 点重置 | 三个输入与提示全部清空 |
 | 2026-12-14 | `/login.html` 注册用户登录 | 跳 `/index.html` |
 | 2026-12-14 | `/login.html`、`/register.html` 在 1440 / 768 / 390 宽度 | 无页面级横向溢出（`scrollWidth == clientWidth`）；标题逐字为「登录」「注册」；登录页有「立即注册」链接、注册页无；空提示不占位 |
+| 2026-12-14 | **main 集成（MySQL 8.0.46）** `scripts/check.py full` | **PASS=59 FAIL=0**（含 user-independent、user-query；全项目） |

@@ -1,8 +1,8 @@
 # 状态 · 商品（feat/good）
 
 - owner：zhengyv
-- 状态：PARTIAL（独立验收通过；集成验收依赖 user 登录合入）
-- 最近验证：2026-12-14 23:15
+- 状态：DONE（独立验收 + main 集成验收全过）
+- 最近验证：2026-12-14 `scripts/check.py full`（MySQL 8.0.46）PASS=59 FAIL=0
 
 环境：JDK 17.0.7 ✓ / Maven 3.10.2 ✓ / MySQL 8.0.29 ✓ / Python 3.13.14 ✓ / Maven Central 200 ✓
 
@@ -17,9 +17,7 @@
 
 ## 阻塞 / 依赖
 
-- 集成验收 `good-admin` 当前失败：`/user/login` 仍是骨架占位（返回 `code=501 TODO(singen78): UserController.login`），导致后台接口 401、普通用户 403 无法验证。等待 `feat/user` 的登录 / Session 合入后补跑。
-- 后台页面横栏依赖 `user.query`；首页宫格出现新商品依赖 `cart` 的前端实现，均待对应模块合入后补验。
-- 无工具 / 权限阻塞：本机缺少 MySQL，已使用 MySQL 8.0.29 便携版初始化数据目录并启动 3306 端口完成建库建表与 seed 导入。
+- 无（user/cart 均已合入 main，`good-admin` 与全量集成验收通过）。
 
 ## 验证记录
 
@@ -28,3 +26,4 @@
 - 2026-12-14 | `python scripts/check.py good-independent` | PASS=3 FAIL=0（/good/list ≥12 且降序；未登录 /admin/good/list → 401；/images/g01.jpg → 200）。
 - 2026-12-14 | `python scripts/check.py pages` | PASS=8 FAIL=0（含 /admin/good.html、/admin/good_add.html）。
 - 2026-12-14 | `python scripts/check.py good-admin` | PASS=0 FAIL=6；原因：user 登录为 501 骨架，非本模块代码缺陷。依赖闭合后补跑。
+- 2026-12-14 | **main 集成（MySQL 8.0.46）** `scripts/check.py full` | **PASS=59 FAIL=0**（含 good-independent、good-admin；全项目） |
