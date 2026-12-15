@@ -9,7 +9,12 @@
 <body>
 <div id="site-header"></div>
 <main class="container" id="page">
-  <!-- TODO(desert98): 当前用户的订单列表，契约见 docs/contract/04_pages_ui.md -->
+  <div class="page-head">
+    <h1 class="page-title">我的订单</h1>
+  </div>
+  <div class="order-list" id="orderList"></div>
+  <div class="empty" id="empty" hidden>暂无订单</div>
+  <p class="msg-error" id="msg" role="alert"></p>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>

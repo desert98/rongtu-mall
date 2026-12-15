@@ -1,6 +1,8 @@
 package com.mall.controller;
 
 import com.mall.common.Result;
+import com.mall.common.SessionUtil;
+import com.mall.entity.User;
 import com.mall.service.OrderService;
 import com.mall.vo.OrderVO;
 import jakarta.servlet.http.HttpSession;
@@ -13,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 骨架占位：由 desert98 实现，方法名与路径冻结。见 docs/roles/order.md。
+ * 订单接口，URL 与方法名按 docs/contract/02_api.md 冻结。
  */
 @RestController
 public class OrderController {
@@ -26,17 +28,23 @@ public class OrderController {
 
     @PostMapping("/order/add")
     public Result<Map<String, Object>> add(HttpSession session) {
-        return Result.of(501, "TODO(desert98): OrderController.add", null);
+        Integer orderId = orderService.add(session);
+        return Result.ok(Map.of("orderId", orderId));
     }
 
     @GetMapping({"/order/list", "/admin/order/list"})
     public Result<List<OrderVO>> list(@RequestParam(value = "userId", required = false) Integer userId,
                                       HttpSession session) {
-        return Result.of(501, "TODO(desert98): OrderController.list", null);
+        User user = SessionUtil.getUser(session);
+        List<OrderVO> orders = user != null && Boolean.TRUE.equals(user.getIsAdmin())
+                ? orderService.listAll()
+                : orderService.listByUser(session);
+        return Result.ok(orders);
     }
 
     @PostMapping("/admin/order/deliver")
     public Result<Void> deliver(@RequestParam("orderId") Integer orderId) {
-        return Result.of(501, "TODO(desert98): OrderController.deliver", null);
+        orderService.deliver(orderId);
+        return Result.ok();
     }
 }

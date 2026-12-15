@@ -9,7 +9,27 @@
 <body>
 <div id="site-header"></div>
 <main class="container" id="page">
-  <!-- TODO(desert98): 全部用户订单表格 + 发货按钮，契约见 docs/contract/04_pages_ui.md -->
+  <div class="page-head">
+    <h1 class="page-title">订单列表</h1>
+  </div>
+  <div class="table-wrap" id="tableWrap" hidden>
+    <table class="table table-wide">
+      <thead>
+        <tr>
+          <th>购买人</th>
+          <th>商品</th>
+          <th class="num">订单总额</th>
+          <th>下单时间</th>
+          <th>收货地址</th>
+          <th>状态</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="orderBody"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="empty" hidden>暂无订单</div>
+  <p class="msg-error" id="msg" role="alert"></p>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>
