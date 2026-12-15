@@ -3,13 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>上架商品列表 - 绒途商城后台</title>
+  <title>上架商品列表 - 绒途商城</title>
   <link rel="stylesheet" href="/css/common.css">
 </head>
 <body>
 <div id="site-header"></div>
 <main class="container" id="page">
-  <!-- TODO(zhengyv): 全部商品表格（名称、单价、图片、上架时间）+ 上架新商品按钮，契约见 docs/contract/04_pages_ui.md -->
+  <div class="page-head">
+    <h1 class="page-title">上架商品列表</h1>
+  </div>
+  <p class="msg-error" id="msg" role="alert"></p>
+  <div class="table-wrap" id="good-table-wrap" hidden>
+    <table class="table" id="good-table">
+      <thead>
+      <tr>
+        <th>名称</th>
+        <th class="num">单价</th>
+        <th>图片</th>
+        <th>上架时间</th>
+      </tr>
+      </thead>
+      <tbody id="good-rows"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="good-empty" hidden>暂无商品</div>
+  <div class="actions actions-end">
+    <a class="btn btn-primary" href="/admin/good_add.html">上架新商品</a>
+  </div>
 </main>
 <script src="/js/api.js"></script>
 <script src="/js/header.js"></script>

@@ -12,7 +12,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 骨架占位：由 zhengyv 实现，方法名与路径冻结。见 docs/roles/good.md。
+ * 商品接口：/good/list、/admin/good/list、/admin/good/add。
+ * 方法名与 URL 冻结，见 docs/contract/02_api.md。
  */
 @RestController
 public class GoodController {
@@ -25,13 +26,14 @@ public class GoodController {
 
     @GetMapping({"/good/list", "/admin/good/list"})
     public Result<List<Good>> list() {
-        return Result.of(501, "TODO(zhengyv): GoodController.list", null);
+        return Result.ok(goodService.listAll());
     }
 
     @PostMapping("/admin/good/add")
     public Result<Map<String, Object>> add(@RequestParam("name") String name,
                                            @RequestParam("price") Double price,
                                            @RequestParam("pictureUrl") String pictureUrl) {
-        return Result.of(501, "TODO(zhengyv): GoodController.add", null);
+        Good good = goodService.add(name, price, pictureUrl);
+        return Result.ok(Map.of("id", good.getId()));
     }
 }

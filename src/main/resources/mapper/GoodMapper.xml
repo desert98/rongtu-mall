@@ -1,5 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mall.mapper.GoodMapper">
-    <!-- TODO(zhengyv): 实现 findAll / findById / findByIds / insert，见 docs/roles/good.md -->
+
+    <resultMap id="GoodResult" type="com.mall.entity.Good">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="price" column="price"/>
+        <result property="pictureUrl" column="picture_url"/>
+        <result property="releaseTime" column="release_time"/>
+    </resultMap>
+
+    <sql id="goodColumns">id, name, price, picture_url, release_time</sql>
+
+    <select id="findAll" resultMap="GoodResult">
+        SELECT <include refid="goodColumns"/> FROM goods
+        ORDER BY release_time DESC
+    </select>
+
+    <select id="findById" resultMap="GoodResult">
+        SELECT <include refid="goodColumns"/> FROM goods
+        WHERE id = #{id}
+    </select>
+
+    <select id="findByIds" resultMap="GoodResult">
+        SELECT <include refid="goodColumns"/> FROM goods
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY release_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.mall.entity.Good"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO goods (name, price, picture_url, release_time)
+        VALUES (#{name}, #{price}, #{pictureUrl}, #{releaseTime})
+    </insert>
+
 </mapper>
